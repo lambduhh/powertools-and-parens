@@ -33,6 +33,21 @@
       [:span.draft (fill (:draft v) args)]
       (fill v args))))
 
+(defn t-html
+  "Like `t`, but each %s slot takes hiccup (a link, say) instead of a string,
+  so a sentence with a link inside stays one translatable string. Slots fill
+  in order; `format` can't do this because it stringifies its args."
+  [lang k & parts]
+  (let [v     (lookup lang k)
+        s     (if (draft? v) (:draft v) v)
+        bits  (str/split s #"%s" -1)
+        _     (when (not= (count bits) (inc (count parts)))
+                (throw (ex-info (str "UI string " k " has " (dec (count bits))
+                                     " %s slots, given " (count parts))
+                                {:lang lang :key k})))
+        body  (remove #(= "" %) (interleave bits (concat parts [""])))]
+    (if (draft? v) [:span.draft body] body)))
+
 (defn t-str
   "Plain text for k; placeholders are prefixed [draft] so they stay visible."
   [lang k & args]
