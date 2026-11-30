@@ -47,7 +47,7 @@
  :home/intro            "%s is a small puzzle every day in December, and it's way more fun with friends. This is where we do it in Clojure: sessions to solve together, how-tos for the libraries people actually reach for, and a Workbench to try Clojure with nothing to install."
  :home/intro-aoc       "Advent of Code"
  ;; Survey banner (Jordan, 2026-11-30). %s is the :home/survey-link link.
- :home/survey           "The State of Clojure 2026 survey is open until Mon 30 Nov. %s"
+ :home/survey           "Please complete the State of Clojure 2026 survey! %s"
  :home/survey-link      "Take the survey"
  :label/new-tab         "(opens in a new tab)"
  :home/intro-template   "Want your own setup? Grab the template."
