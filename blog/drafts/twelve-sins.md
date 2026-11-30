@@ -5,6 +5,9 @@ Preview: true
 
 <!--
   Drafting notes (HTML comments don't show on the page):
+  - Held back (Jordan, 2026-11-30): this file sits in blog/drafts/, which isn't
+    built, so it has no URL and no Learn-page entry. Release it with the
+    challenge it belongs to: git mv it back to blog/posts/.
   - Preview: true keeps this post off the blog index, tags and feeds. It's still
     reachable at its URL. Delete the line to publish; don't write "Preview: false"
     (quickblog treats any value as a preview in the feed).
@@ -31,7 +34,7 @@ The lint config that catches the sins a machine can see is in the AoC template: 
 
 | # | Sin | Caught by | Source |
 |---|---|---|---|
-| 1 | Side effects inside a lazy sequence | clj-kondo `unused-value`, Splint `lint/dorun-map` (partly) | [Sierra: Lazy Effects](https://stuartsierra.com/2015/08/25/clojure-donts-lazy-effects/), his "number one" Don't |
+| 1 | Side effects inside a lazy sequence | clj-kondo `unused-value`, Splint `lint/dorun-map` (partly) | [Sierra: Lazy Effects](https://stuartsierra.com/2015/08/25/clojure-donts-lazy-effects/), the series' "number one" Don't |
 | 2 | `concat` in a loop | **a reviewer** | [Sierra: Concat](https://stuartsierra.com/2015/04/26/clojure-donts-concat/) |
 | 3 | Threading mistakes: `->` vs `->>`, `as->` alone, `some->` going nil | **a reviewer** | [Sierra: Thread as](https://stuartsierra.com/2018/07/15/clojure-donts-thread-as/); [FAQ: arg order](https://clojure.org/guides/faq#arg_order) |
 | 4 | `read-string` on input | clj-kondo `discouraged-var` (configured) | [docstring](https://clojure.github.io/clojure/clojure.core-api.html#clojure.core/read-string) |
@@ -62,5 +65,4 @@ The lint config that catches the sins a machine can see is in the AoC template: 
 ## Notes
 
 - **Sierra's caveat.** Sierra called the series "a mix of technical recommendations and my personal stylistic preferences". Sins 5 and 9 are closer to style.
-- **Records aren't a sin.** Alex Miller favours records for internal domain data ([Clojurians log](https://clojurians-log.clojureverse.org/clojure/2015-11-12)).
 - **Parens are no longer an AI failure mode.** clojure-mcp now says frontier models "edit Clojure reliably" ([README](https://github.com/bhauman/clojure-mcp)). The AI-written Clojure failures worth naming are Java-isms (11) and over-long code.
