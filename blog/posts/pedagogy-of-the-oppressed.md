@@ -24,12 +24,15 @@ Preview: true
       - Workshop plan: "Highs and Lows" = Teaching Tech Together intro
         exercise; "father watsons questions"; misconception "lecturing is
         effective teaching". The outro tab sends people to TTT.
+    * Split from the combined draft on 2026-11-30. The leg-day framing and
+      The Courage to Create moved to leg-day-for-your-brain.md (part 2).
   - The one <span class="draft"> left needs you: your "w/ example in Teach
     Together" margin note (p. 122). Claude didn't find a matching example in
     the sheet or in TTT's "Teach Together" section (that one is about
     co-teaching models).
-  - Preview: true keeps this post off the blog index, tags and feeds. Delete the
-    line to publish; don't write "Preview: false".
+  - Preview: true keeps this post off the blog index, tags, feeds and the
+    Learn page. It's still reachable at its URL. Delete the line to publish;
+    don't write "Preview: false".
   - An "end-of-preview" HTML comment marks where the excerpt on the blog index stops.
 -->
 
@@ -37,13 +40,17 @@ In my <a href="/powertools-and-parens/blog/session-formats.html">post about sess
 
 I learned this during my exploration into <i> technical pedagogy of adult free range learners </i> I did during the early years of [Clojure Camp](https://clojure.camp). What I didn't realize is that so many of the themes and ideas were being raised and discussed for decades prior.  A book from 1968 authored by a Brazilian educator had already named the problem, explained why it happens, and described what to do instead. So naturally I've been reading it armed with a slew of rainbow (scented!) highlighters and writing "datomic?" in the margins.
 
+(I heard there was a [literacy crisis](https://nces.ed.gov/surveys/piaac/2023/national_results.asp), and I'm not about that, so I'm training myself to read books again. It's hard to focus, and that's exactly why I read with a highlighter in hand and then infodump to all my friends. Including you, dear reader!)
+
+This is part 1 of 2. [Part 2](/powertools-and-parens/blog/leg-day-for-your-brain.html) is about Rollo May's *The Courage to Create* (1975), and why I think we all need leg day for our brains.
+
 This post covers what I've learned so far. You don't need any background in education to follow along. I didn't have any either.
 
 <!-- end-of-preview -->
 
 ## First: what's "pedagogy"?
 
-In our ["Teaching Clojure Together"](https://www.youtube.com/watch?v=xOPoYHxZjdc) talk at Clojure Conj 2021, I feel like I said it best: "pedagogy: fancy word. just means 'leading children.'" (It comes from the [Greek](https://en.wikipedia.org/wiki/Pedagogy) for someone who walked kids to school.) 
+In our ["Teaching Clojure Together"](https://www.youtube.com/watch?v=xOPoYHxZjdc) talk at Clojure Conj 2024, I feel like I said it best: "pedagogy: fancy word. just means 'leading children.'" (It comes from the [Greek](https://en.wikipedia.org/wiki/Pedagogy) for someone who walked kids to school.) 
 
 These days **pedagogy** (PED-uh-go-jee) just means the method and practice of teaching. It's not *what* you teach, it's *how* teaching happens: who talks, who asks the questions, who decides what's worth learning, and what the learner is expected to do with it.
 
@@ -69,7 +76,7 @@ In **banking education**, the teacher has the knowledge and the students are emp
 
 Students receive, file and store. They're "objects of assistance," not people doing the thinking. The content is decided ahead of time by the teacher, who, in Freire's words, "answers his own question, by organizing his own program" (p. 93).
 
-If you've ever been ["slop canoned"](https://stopsloppypasta.ai/en/), sat through a 45-minute slide deck about something you'll never touch, or surrendered your critical thinking to LLMs congratulations: you've been banked.  
+If you've ever been ["slop cannoned"](https://stopsloppypasta.ai/en/), sat through a 45-minute slide deck about something you'll never touch, or surrendered your critical thinking to LLMs congratulations: you've been banked.  
 
 Wading through the oceans of sloppypasta erodes trust like it's the [Pacifica coastline](https://abc7news.com/story/bay-area-el-nio-pacifica-residents-forced-evacuate-relentless-surf-erosion-threaten-coastal-homes/20100936/)  
 However it's important to remember that even Freire doesn't say banking teachers are bad people. He says the method usually comes from *good intentions*:
@@ -77,8 +84,8 @@ However it's important to remember that even Freire doesn't say banking teachers
 > "Many political and educational plans have failed because their authors designed them according to their own personal views of reality, never once taking into account (except as mere objects of their actions) the *men-in-a-situation* to whom their program was ostensibly directed." (p. 94)
 
 Ouch. I've written that program. I've given those talks.  I've been those authors.  
-(I've even dared to slop-cannon copious amounts of AI assisted research and planning docs at <i> alex miller </i>.  
-and let me tell you - he did not love that.... in fact his exact words were "I hate this."  
+(I've even dared to slop cannon copious amounts of AI assisted research and planning docs at <i> alex miller </i>.  
+and let me tell you - he did not love that.... in fact his exact words were "I hate this.")  
 Ouch. 
 
 ### Problem-posing education
@@ -188,7 +195,7 @@ I was sure Greg must have read Freire, so I went looking. As far as I can tell, 
 
 That's pretty Freire-coded. And there's an even closer match in the chapter on [live coding](https://teachtogether.tech/en/index.html#s:performance-live): ask learners to predict what the code on screen will do, "write down the first few suggestions they make, have the whole class vote… and then run the code." Compare that with Freire's culture circle on p. 124: "the answer is noted down and is immediately proposed to the group as a problem." Same move, about fifty years apart.
 
-On p. 122 Freire suggests giving a group several newspaper editorials about the same event and asking: "Why do different newspapers have such different interpretations of the same fact?" The point is to help people become critics of what they read, not "passive objects of the 'communiqués' directed at them." <span class="draft">Your margin note says "w/ example in Teach Together." Add that example here.</span> The Clojure advent of code version that I'm dreaming about goes a bit like this: take one Advent of Code puzzle, put three people's solutions side by side, and ask why they're so different. (I have [3,512 Clojure AoC repos in Datomic](https://github.com/lambduhh/clojure-aoc-research) if anyone needs material :wink) 
+On p. 122 Freire suggests giving a group several newspaper editorials about the same event and asking: "Why do different newspapers have such different interpretations of the same fact?" The point is to help people become critics of what they read, not "passive objects of the 'communiqués' directed at them." <span class="draft">Your margin note says "w/ example in Teach Together." Add that example here.</span> The Clojure advent of code version that I'm dreaming about goes a bit like this: take one Advent of Code puzzle, put three people's solutions side by side, and ask why they're so different. (I have [3,512 Clojure AoC repos in Datomic](https://github.com/lambduhh/clojure-aoc-research) if anyone needs material 😉) 
 
 ## So what am I changing?
 
@@ -202,5 +209,7 @@ Here's what I'm trying:
 - **Ask "why?" out loud, and let others ask it of me.**
 
 Freire wrote that education "must become" in order "to be" (p. 84). I like that as a goal for a community, too. We don't have to be finished. We just have to keep figuring it out together.
+
+Next up, [part 2](/powertools-and-parens/blog/leg-day-for-your-brain.html): leg day for your brain.
 
 If you want to try one of these with us, the Advent of Code sessions this December <a href="/powertools-and-parens/days/">rotate through formats</a>. Come ask "why?" with us ^~^
