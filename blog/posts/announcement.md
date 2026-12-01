@@ -1,6 +1,6 @@
 Title: Clojure Template and Tooling Helpers for Advent of Code 2026
 Date: 2026-11-24
-Tags: announcement
+Tags: announcement, clojure
 Draft-Title: false
 Style: rfc
 Rfc-Number: 0001
