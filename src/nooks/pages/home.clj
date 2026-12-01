@@ -99,7 +99,9 @@
         today (state/today-day as-of days)
         upcoming (state/next-sessions as-of days 3)]
     {:route :home
-     :title (t-str lang :route/home)
+     ;; "Home · Power Tools & Parens" says nothing in a search result or a
+     ;; link preview; :share/home-title does. The nav label stays "Home".
+     :title (or (layout/share-text (:share/home-title site)) (t-str lang :route/home))
      :main
      (list
       [:h1.sr-only (:site/name site)]

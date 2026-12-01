@@ -15,6 +15,14 @@
  :cta/discord        {:url "https://discord.clojure.camp"}
  :template/public?   true       ; public with "Use this template" on (checked 2026-11-24, gh repo view: isTemplate true)
  :template/url       "https://github.com/lambduhh/clojure-template-aoc"
+ ;; Link previews (og:/twitter: tags) and the home page <title>. A string is
+ ;; Jordan's copy; {:draft …} is Claude's placeholder, built from phrases in
+ ;; the landing intro and the launch posts. Drafts render, but `bb check`
+ ;; fails until each is a plain string (nooks.share). The card image is
+ ;; assets/share/card.png, made by `bb share:image` from the :site/* text above.
+ :share/home-title   {:draft "Advent of Code in Clojure"}
+ :share/description  {:draft "A home base for Advent of Code in Clojure: a starter template, beginner how-tos, a no-install Workbench, and live sessions on weekdays, Dec 4–22."}
+ :share/image-alt    {:draft "Power Tools & Parens. It's dangerous to go alone! Take this. Clojure. A power tool for evolving systems."}
  :analytics/goatcounter "powertools-and-parens"  ; GoatCounter site code (powertools-and-parens.goatcounter.com); nil = no analytics (docs/analytics.md)
  ;; Landing-page banner for the State of Clojure survey (Jordan, 2026-11-30).
  ;; Up all week, down on Dec 9 (Jordan, 2026-12-01). It closes at 05:00 UTC

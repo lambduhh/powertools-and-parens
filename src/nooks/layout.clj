@@ -215,6 +215,36 @@
                  :data-on (t-str lang :toolbelt/keys-on) :data-off (t-str lang :toolbelt/keys-off)}
         (t-str lang :toolbelt/keys-on)]]]]))
 
+;; ---- Link previews ---------------------------------------------------------
+
+(def share-image-path
+  "The preview card, site-relative. Made by `bb share:image` (nooks.share)."
+  "/assets/share/card.png")
+
+(defn share-text
+  "Text of a :share/* value in site.edn: a final string, or the text of a
+  {:draft …} placeholder (nooks.share; `bb check` fails while drafts remain)."
+  [v]
+  (if (i18n/draft? v) (:draft v) v))
+
+(defn share-meta
+  "og: and twitter: tags for a link preview. Absolute URLs, because the
+  services that read them fetch from elsewhere. `path` is site-relative or nil."
+  [site {:keys [title description path]}]
+  (let [abs #(str (:site/url site) %)]
+    (list
+     [:meta {:property "og:type" :content "website"}]
+     [:meta {:property "og:site_name" :content (:site/name site)}]
+     [:meta {:property "og:title" :content title}]
+     (when description [:meta {:property "og:description" :content description}])
+     (when path [:meta {:property "og:url" :content (abs path)}])
+     [:meta {:property "og:image" :content (abs share-image-path)}]
+     [:meta {:property "og:image:width" :content "1200"}]
+     [:meta {:property "og:image:height" :content "630"}]
+     (when-let [alt (share-text (:share/image-alt site))]
+       [:meta {:property "og:image:alt" :content alt}])
+     [:meta {:name "twitter:card" :content "summary_large_image"}])))
+
 ;; ---- Page ------------------------------------------------------------------
 
 (defn page
@@ -230,11 +260,12 @@
   content is actually in). When they differ, e.g. an untranslated pt-BR twin,
   the page is lang=pt-BR, its content blocks are lang=en, and a notice says so."
   [ctx {:keys [title main head description]}]
-  (let [{:keys [lang content-lang dev?]} ctx
+  (let [{:keys [lang content-lang dev? route]} ctx
         content-lang (or content-lang lang)
         site   (get-in ctx [:data :site])
         in-lang (when (not= lang content-lang) {:lang (name content-lang)})
-        title  (if (string? title) (str title " · " (:site/name site)) title)]
+        title  (if (string? title) (str title " · " (:site/name site)) title)
+        description (or description (share-text (:share/description site)))]
     (str
      "<!doctype html>\n"
      (h/html
@@ -251,7 +282,13 @@
           [:meta {:name "np-count" :content (str o "/count") :data-base (:site/base-path site)}])
         [:meta {:name "viewport" :content "width=device-width, initial-scale=1"}]
         [:title title]
-        (when description [:meta {:name "description" :content description}])
+        ;; The blog sets its own description and og: tags from quickblog's
+        ;; per-post `sharing` map (nooks.blog/base-template).
+        (when (and description (not= route :blog)) [:meta {:name "description" :content description}])
+        (when (and (string? title) (not= route :blog))
+          (share-meta site {:title title :description description
+                            :path (cond (:path ctx)    (str (lang-prefix lang) (:path ctx))
+                                        (routes route) (str (lang-prefix lang) (routes route)))}))
         [:link {:rel "icon" :type "image/svg+xml" :href (href ctx "/assets/favicon.svg")}]
         [:link {:rel "stylesheet" :href (href ctx "/assets/css/site.css")}]
         [:link {:rel "preload" :href (href ctx "/assets/fonts/nunito.woff2") :as "font" :type "font/woff2" :crossorigin "anonymous"}]

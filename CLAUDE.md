@@ -37,6 +37,7 @@ Site tasks (add them to `bb.edn` as part of plan task 1; it already holds the do
 | `bb test` | Unit tests for date and state logic |
 | `bb test:browser` | The Workbench in headless Chrome: every starter recipe, errors, keys, the infinite-loop failsafe, offline preview. Run after touching the Workbench or `assets/vendor/scittle.js` |
 | `bb blog:new "Title"` | New quickblog post |
+| `bb share:image` | Render the link-preview card `assets/share/card.png` (1200×630) in headless Chrome from `data/site.edn`; commit it |
 | `bb template:bump` | Point `data/template.edn` at the template repo's latest `main`; then `bb check` and a PR |
 | `bb blog:new "Title" --slug x` | Same, with a chosen file name |
 | (deploy) | No bb task: `.github/workflows/deploy.yml` deploys `public/` to GitHub Pages (see `docs/hosting.md`) |

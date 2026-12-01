@@ -35,6 +35,9 @@
   template:bump {:doc "Point data/template.edn at the template repo's latest main (then bb check and a PR)"
                  :requires ([nooks.template])
                  :task (nooks.template/bump!)}
+  share:image {:doc "Render the link-preview card, assets/share/card.png (1200×630), in headless Chrome from data/site.edn. Commit it"
+               :requires ([nooks.share])
+               :task (nooks.share/render-image!)}
 
   ;; ---- Docs checks for the docs/ OKF bundle (temper.okf.*) --------------
   validate {:doc "Validate docs/ frontmatter (temper.okf.validate)"

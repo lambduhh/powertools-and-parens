@@ -32,17 +32,38 @@
 (defn base-template
   "The site layout as a Selmer template for quickblog."
   [ctx]
-  (layout/page
-   (assoc ctx :route :blog)
-   {:title (h/raw "{{title}}")
-    :head  (h/raw (str "<link rel=\"alternate\" type=\"application/atom+xml\" href=\""
-                       (layout/href ctx "/blog/atom.xml") "\" title=\"{{blog-title}}\">"
-                       "{% if sharing.description %}<meta name=\"description\" content=\"{{sharing.description}}\">{% endif %}"
-                       "<meta property=\"og:title\" content=\"{{title}}\">"
-                       "{% if sharing.url %}<meta property=\"og:url\" content=\"{{sharing.url}}\">{% endif %}"))
+  (let [site (get-in ctx [:data :site])
+        ;; Site-wide fallbacks for posts without Description:/Image: metadata,
+        ;; rendered by hiccup so the copy is HTML-escaped before Selmer sees it.
+        tag  #(str (h/html %))
+        desc (layout/share-text (:share/description site))
+        alt  (layout/share-text (:share/image-alt site))
+        card (str (:site/url site) layout/share-image-path)]
+    (layout/page
+     (assoc ctx :route :blog)
+     {:title (h/raw "{{title}}")
+      :head  (h/raw (str "<link rel=\"alternate\" type=\"application/atom+xml\" href=\""
+                         (layout/href ctx "/blog/atom.xml") "\" title=\"{{blog-title}}\">"
+                         "{% if sharing.description %}<meta name=\"description\" content=\"{{sharing.description}}\">"
+                         "<meta property=\"og:description\" content=\"{{sharing.description}}\">"
+                         (when desc (str "{% else %}" (tag [:meta {:name "description" :content desc}])
+                                         (tag [:meta {:property "og:description" :content desc}])))
+                         "{% endif %}"
+                         (tag [:meta {:property "og:site_name" :content (:site/name site)}])
+                         "<meta property=\"og:title\" content=\"{{title}}\">"
+                         "{% if sharing.url %}<meta property=\"og:url\" content=\"{{sharing.url}}\">{% endif %}"
+                         ;; A post's own Image: wins; otherwise the site card.
+                         "{% if sharing.image %}<meta property=\"og:image\" content=\"{{sharing.image}}\">"
+                         "{% if sharing.image-alt %}<meta property=\"og:image:alt\" content=\"{{sharing.image-alt}}\">{% endif %}"
+                         "{% else %}" (tag [:meta {:property "og:image" :content card}])
+                         (tag [:meta {:property "og:image:width" :content "1200"}])
+                         (tag [:meta {:property "og:image:height" :content "630"}])
+                         (when alt (tag [:meta {:property "og:image:alt" :content alt}]))
+                         "{% endif %}"
+                         (tag [:meta {:name "twitter:card" :content "summary_large_image"}])))
     :main  (list (h/raw "{{body|safe}}")
                  ;; Every article ends with one next step: the page's primary button.
-                 [:p.next-step (layout/primary-button ctx)])}))
+                 [:p.next-step (layout/primary-button ctx)])})))
 
 (defn- write-templates! [ctx dir]
   (fs/create-dirs dir)
@@ -72,7 +93,8 @@
   (let [site (get-in ctx [:data :site])]
     {:blog-title       (str (i18n/t-str :en :blog/title) " · " (:site/name site))
      :blog-author      (:site/author site)
-     :blog-description (:site/name site)
+     ;; The blog index's description and the feed subtitle; the share copy when set.
+     :blog-description (or (layout/share-text (:share/description site)) (:site/name site))
      :blog-root        (str (:site/url site) "/blog/")
      :posts-dir        posts-dir
      :assets-dir       assets-dir
