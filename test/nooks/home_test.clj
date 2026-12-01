@@ -61,11 +61,13 @@
         "\"All 12 days are out.\" says it; no card or battery")))
 
 (deftest survey-banner-and-aoc-link
-  (testing "the survey banner shows until the end of Nov 30 anywhere on Earth"
-    (let [{:keys [en]} (home-at "2026-11-30T12:00:00Z")]
+  (testing "the survey banner shows all week, through the last build before 05:00 UTC on Dec 9"
+    (doseq [as-of ["2026-11-30T12:00:00Z" "2026-12-08T05:05:00Z" "2026-12-09T04:59:00Z"]
+            :let [{:keys [en]} (home-at as-of)]]
       (is (re-find #"<p class=\"notice survey\">Please complete the State of Clojure 2026 survey! <a href=\"https://www.surveymonkey.com/r/clojure2026\">Take the survey</a></p>" en))))
-  (testing "and is gone from builds after it closes"
-    (let [{:keys [en]} (home-at "2026-12-01T12:00:00Z")]
+  (testing "and is gone from the Dec 9 05:05 UTC rebuild on"
+    (doseq [as-of ["2026-12-09T05:05:00Z" "2026-12-11T12:00:00Z"]
+            :let [{:keys [en]} (home-at as-of)]]
       (is (not (re-find #"surveymonkey|class=\"notice survey\"" en)))))
   (testing "\"Advent of Code\" in the intro opens adventofcode.com in a new tab, and says so"
     (let [{:keys [en]} (home-at "2026-12-07T12:00:00Z")]
