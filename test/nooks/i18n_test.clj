@@ -35,3 +35,19 @@
       (is (= "Workbench" (i18n/t :pt-BR :label/workbench))))
     (testing "a missing key fails the build"
       (is (thrown? clojure.lang.ExceptionInfo (i18n/t :en :no/such-key))))))
+
+(deftest t-html-fills-slots-with-hiccup
+  (binding [i18n/*strings* {:en {:x/one "%s is a puzzle." :x/end "Open until Mon. %s"
+                                 :x/two "%s and %s" :x/draft {:draft "See %s"}}
+                            :pt-BR {}}]
+    (let [a [:a {:href "#"} "AoC"]]
+      (testing "a slot at the start keeps the hiccup intact, not stringified"
+        (is (= [a " is a puzzle."] (i18n/t-html :en :x/one a))))
+      (testing "a slot at the end"
+        (is (= ["Open until Mon. " a] (i18n/t-html :en :x/end a))))
+      (testing "slots fill in order"
+        (is (= [a " and " [:b "x"]] (i18n/t-html :en :x/two a [:b "x"]))))
+      (testing "a draft keeps its marker"
+        (is (= [:span.draft ["See " a]] (update (i18n/t-html :en :x/draft a) 1 vec))))
+      (testing "a slot count mismatch fails the build"
+        (is (thrown? clojure.lang.ExceptionInfo (i18n/t-html :en :x/two a)))))))

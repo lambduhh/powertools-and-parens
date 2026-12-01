@@ -77,6 +77,22 @@
                      [:a {:href (str (layout/route-href ctx :workbench) "#" (name k))}
                       (get-in recipes [k :title])]))])]))
 
+(defn- survey-banner
+  "The State of Clojure survey notice, until it closes. A plain link, not a
+  button: the page keeps its one primary button."
+  [lang as-of site]
+  (when-let [{:keys [url closes]} (:survey/banner site)]
+    (when (state/before? as-of closes)
+      [:p.notice.survey (i18n/t-html lang :home/survey [:a {:href url} (t lang :home/survey-link)])])))
+
+(defn- aoc-link
+  "\"Advent of Code\" in the intro, opening in a new tab (Jordan, 2026-11-30).
+  rel=noopener so the new tab gets no handle on this page; the sr-only words
+  say it's a new tab, since the target alone isn't announced."
+  [lang site]
+  [:a {:href (:aoc/url site) :target "_blank" :rel "noopener noreferrer"}
+   (t lang :home/intro-aoc) [:span.sr-only " " (t lang :label/new-tab)]])
+
 (defn page [ctx]
   (let [{:keys [lang as-of]} ctx
         {:keys [site days]} (:data ctx)
@@ -87,13 +103,14 @@
      :main
      (list
       [:h1.sr-only (:site/name site)]
+      (survey-banner lang as-of site)
       [:div.dialog
        [:p.line1 (:site/positioning site)
         ;; Power-tool icons, decoration only: the line reads as its words.
         (when-let [ids (seq (:site/positioning-icons site))]
           (list " " [:span.ptools (for [id ids] (layout/icon (name id)))]))]
        ;; What the site is, for someone who just landed (Jordan's QA, 2026-11-28).
-       [:p.intro (t lang :home/intro)
+       [:p.intro (i18n/t-html lang :home/intro (aoc-link lang site))
         (when (:template/public? site)
           (list " " [:a {:href (:template/url site)} (t lang :home/intro-template)]))]
        (when-let [post (:site/intro-post site)]

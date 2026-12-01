@@ -188,11 +188,16 @@
          node)))
      ast)))
 
-(defn- diagram-figure [lang href]
-  [:figure.diagram
-   [:a {:href href} [:img {:src href :alt (t-str lang :template/diagram-alt)}]]
-   [:figcaption [:a {:href "#after-diagram"} (t lang :template/diagram-skip)]
-    " · " [:a {:href href} (t lang :template/diagram-full)]]])
+(defn- diagram-figure
+  "The skip link sits above the flowchart, so it's reachable before the
+  picture, not after it (Jordan, 2026-11-30). \"Full size\" stays in the
+  caption, under the picture it opens."
+  [lang href]
+  (list
+   [:p.diagram-skip [:a {:href "#after-diagram"} (t lang :template/diagram-skip)]]
+   [:figure.diagram
+    [:a {:href href} [:img {:src href :alt (t-str lang :template/diagram-alt)}]]
+    [:figcaption [:a {:href href} (t lang :template/diagram-full)]]]))
 
 (defn- renderers [lang {:keys [diagram-href]}]
   (let [html (fn [_ctx node]
