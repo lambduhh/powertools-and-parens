@@ -112,6 +112,7 @@
  :formats/col-format     "Format"
  :formats/col-good-for   "Good for"
  :formats/extras-heading "This December's additions"
+ :formats/adapted-from   "Adapted from"
  :calendar/formats-link  "About the session formats"
  :formats/length         "Length"
  :formats/people         "People"

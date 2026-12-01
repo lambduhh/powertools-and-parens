@@ -101,6 +101,10 @@
         (is (keyword? id))
         (is (string? title))
         (is (string? blurb))
+        (is (every? #(and (string? (:credit/title %)) (string? (:credit/by %))
+                          (str/starts-with? (:credit/url %) "https://"))
+                    (:group/credits (first (filter #(= id (:group/id %)) (:guide/groups guide)))))
+            "credits, when a group has them, are a title, an author and an https link")
         (is (seq formats))))
     (doseq [{:format/keys [id name text pool favorite?] :as e} entries]
       (testing id

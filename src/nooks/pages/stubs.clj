@@ -87,10 +87,17 @@
                        [:td good-for]])]]
                   [:p (:guide/menu-lede guide)]
 
-                  (for [{:group/keys [id title blurb formats]} (:guide/groups guide)]
+                  (for [{:group/keys [id title blurb formats credits]} (:guide/groups guide)]
                     [:section {:aria-labelledby (str "group-" (name id))}
                      [:h3 {:id (str "group-" (name id))} title]
                      [:p.blurb blurb]
+                     ;; Where a group's formats come from, when they're someone else's.
+                     (when (seq credits)
+                       [:p.credit (t lang :formats/adapted-from) " "
+                        (interpose ", "
+                                   (for [{:credit/keys [title by url]} credits]
+                                     (list [:a {:href url} [:i title]] " (" by ")")))
+                        "."])
                      [:ul.format-list (for [e formats] (guide-entry lang pool-by-id e))]])]
 
                  ;; No visible heading (Jordan, 2026-11-30); the aria-label keeps

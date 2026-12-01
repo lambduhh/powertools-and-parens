@@ -9,7 +9,7 @@
 ;;   additions. Names come from data/i18n (:format/<id>), so the schedule and
 ;;   the favorites table say the same thing.
 ;; - :formats/guide is Jordan's guide to 40-minute learning sessions: the full
-;;   menu, 30 formats. Each entry that is in the pool says so with
+;;   menu, 40 formats. Each entry that is in the pool says so with
 ;;   :format/pool (pairing and mob both map to :pairing-mob).
 ;;
 ;; Guide copy is Jordan's (2026-11-24), edited for sentence case, two typos,
@@ -180,6 +180,49 @@
       :format/name "Case study walkthrough"
       :format/text "Dissect a real system, decision, or outage (ours or someone else's) in depth. Use to learn from a concrete, detailed example rather than abstractions."}]}
 
+   ;; Jordan's picks from her Pip Decks (Workshop Tactics, Strategy Tactics),
+   ;; added 2026-12-01, plus the decision matrix from Rich Hickey's Design in
+   ;; Practice. The text is a short summary in the guide's own words, not the
+   ;; cards' text: the decks are someone else's published work, and this repo
+   ;; is public. :group/credits links to them.
+   {:group/id :tactics
+    :group/title "Thinking & design tactics"
+    :group/blurb "Work through a real problem together on a shared board (sticky notes, a whiteboard or a live sheet). What you leave with is shared understanding, and often a decision, rather than slides."
+    :group/credits
+    [{:credit/title "Workshop Tactics" :credit/by "Pip Decks" :credit/url "https://pipdecks.com/products/workshop-tactics"}
+     {:credit/title "Strategy Tactics" :credit/by "Ben Mosior and David Holl, Pip Decks" :credit/url "https://pipdecks.com/products/strategy-tactics"}
+     {:credit/title "Design in Practice" :credit/by "Rich Hickey" :credit/url "https://www.youtube.com/watch?v=c5QF2HjHLSE"}]
+    :group/formats
+    [{:format/id :problem-statement
+      :format/name "Problem statement"
+      :format/text "Stakeholders agree, in one short template, on what the system was meant to achieve, which of those goals it's missing, and how you'll measure getting better, without naming a solution. Use at the start of a project to give the group a shared focus and its constraints. (A decision matrix starts the same way: the problem goes in cell A1.)"}
+     {:format/id :assumption-collecting
+      :format/name "Assumption collecting"
+      :format/text "Everyone writes down what they believe is true about the project, its users and its business, one belief per sticky note, so the beliefs are visible before anyone builds on them. Use early, to surface risks while they're still cheap to check."}
+     {:format/id :hypothesis-statement
+      :format/name "Hypothesis statement"
+      :format/text "Turn your riskiest assumptions into testable statements: because we saw this, we believe that, and we'll know we're right or wrong when we see this feedback. Use to swap opinion and politics for evidence, and to decide what to test first."}
+     {:format/id :how-might-we
+      :format/name "How might we…"
+      :format/text "While the group reviews research or hears from an expert, everyone rewrites each problem they hear as a \"How might we…?\" question, then the group clusters and prioritizes them. Use to turn a daunting problem into questions that invite more than one solution."}
+     {:format/id :five-whys
+      :format/name "Five whys"
+      :format/text "Start from a problem and ask \"why?\" five times, folding each answer into the next question, until you reach a root cause. Use after something unexpected, so you fix the cause and not just the symptom. A natural companion to a postmortem."}
+     {:format/id :five-whats
+      :format/name "Five whats"
+      :format/text "Pick something you must protect (a service, a tool, a dataset) and ask \"what does that depend on?\" at least five times, then mark the risky links (!) and the ones you don't know enough about (?). Use to find the weak spots deep in your dependencies before they find you."}
+     {:format/id :value-chain
+      :format/name "Value chain"
+      :format/text "Sketch who a system serves, what they get from it and how it gets delivered, as sticky notes joined by lines. Then read it aloud with each line as \"depends on\" (\"Customer depends on coffee. Coffee depends on brewing.\") and fix it until it makes sense. Use to prove to yourself, and to others, that you understand how a system works."}
+     {:format/id :service-map
+      :format/name "Service map"
+      :format/text "Map one scenario in four rows: what the user does, what they see (front stage), what happens behind the scenes (back stage), and ideas to improve it. Use to understand a service end to end and to spot bottlenecks between the parts people see and the parts they don't."}
+     {:format/id :buzzword-breakup
+      :format/name "Buzzword breakup"
+      :format/text "Everyone lists the buzzwords and fuzzy phrases they've heard lately and ranks them from least to most confusing. The group pins down every meaning of the worst one in a shared glossary, then agrees on how to stop using it carelessly. Use when people keep nodding along to words that mean something different to each of them."}
+     {:format/id :decision-matrix
+      :format/name "Decision matrix review"
+      :format/text "Build or review a decision matrix together in a live, shared spreadsheet. Cell A1 is the decision you're making and the problem behind it; each column is an approach, each row a criterion, and each cell says how that approach fares on that criterion. Use when a decision has more than one reasonable answer: the tradeoffs sit side by side, and an all-green column is a hint you're rationalizing."}]}
    {:group/id :social
     :group/title "Onboarding & social"
     :group/blurb "Lower the barrier, build the room."

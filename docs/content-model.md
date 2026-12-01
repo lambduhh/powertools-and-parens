@@ -116,7 +116,7 @@ The session formats guide and the pool of session formats, for `/formats/`. Each
   - Optional: `:format/length`, `:format/people`, `:format/prepare`, `:format/example-video`. Until they're set, the page shows a draft "to be written".
 - `:formats/guide`: Jordan's guide to 40-minute learning sessions, the full menu of formats.
   - Page copy: `:guide/title`, `:guide/lede`, `:guide/audiences` (`:audience/who`, `:audience/text`), `:guide/variety`, `:guide/favorites-title`, `:guide/favorites-lede`, `:guide/menu-lede`, `:guide/heuristics-title`, `:guide/heuristics-lede` (the intro above the heuristics, which open the page), `:guide/heuristics` (`:heuristic/q`, `:heuristic/a`).
-  - `:guide/groups`: the menu grouped by shape. Each group has `:group/id`, `:group/title`, `:group/blurb` and `:group/formats`.
+  - `:guide/groups`: the menu grouped by shape. Each group has `:group/id`, `:group/title`, `:group/blurb` and `:group/formats`, and optionally `:group/credits` (`:credit/title`, `:credit/by`, `:credit/url`) when its formats are adapted from someone else's work, shown as an "Adapted from" line under the blurb. Entries from published sources are summarized in the guide's own words, not copied.
   - Each guide entry has `:format/id` (a guide id, distinct from pool ids), `:format/name` and `:format/text`. An entry that is in the pool has `:format/pool` (the pool id; pairing and mob both map to `:pairing-mob`) and `:format/favorite? true`.
   - Favorites show as a "Favorite" chip in words, never a star glyph.
   - The favorites table is built from the pool's `:favorite` formats, so its names match the schedule's labels.
