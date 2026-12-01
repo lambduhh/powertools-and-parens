@@ -16,6 +16,7 @@
             [nooks.data :as data]
             [nooks.denylist :as deny]
             [nooks.layout :as layout]
+            [nooks.share :as share]
             [nooks.state :as state]))
 
 (def dates
@@ -275,11 +276,39 @@
   (let [{:keys [exit out]} (apply shell/sh "git" args)]
     (when (zero? exit) (str/split-lines out))))
 
+(defn- check-share-copy
+  "Share text (link previews, the home <title>) is Jordan's to write. Claude's
+  placeholders are {:draft …} and render so a preview can be checked, but
+  they must not ship (CLAUDE.md: never ship invented copy as final)."
+  [site]
+  (for [k (share/drafts site)]
+    (str k " is still a {:draft …} placeholder; replace it with final copy")))
+
+(defn- png-size
+  "[width height] from a PNG's IHDR chunk, or nil if f isn't a PNG."
+  [f]
+  (let [b (fs/read-all-bytes f)
+        u #(bit-and (aget b %) 0xff)
+        n #(reduce (fn [acc i] (+ (* acc 256) (u i))) 0 (range % (+ % 4)))]
+    (when (and (> (alength b) 24) (= [0x89 0x50 0x4e 0x47] (map u (range 4))))
+      [(n 16) (n 20)])))
+
+(defn- check-share-image
+  "The preview card exists and is the size the og:image:width/height tags
+  promise (1200×630). Regenerate with `bb share:image`."
+  [f]
+  (cond
+    (not (fs/regular-file? f)) ["missing; run bb share:image"]
+    (not= [share/width share/height] (png-size f))
+    [(str "is " (or (some->> (png-size f) (str/join "×")) "not a PNG") ", want " share/width "×" share/height "; run bb share:image")]))
+
 (defn check-repo
   "Problems in tracked files and in the messages of commits reachable from HEAD,
   as [where problem] pairs."
   []
   (concat
+   (for [p (check-share-copy (:site (data/load-all)))] ["data/site.edn" p])
+   (let [f (subs layout/share-image-path 1)] (for [p (check-share-image f)] [f p]))
    (for [f (git-lines "ls-files")
          :when (and (not (str/blank? f)) (not (re-find binary-ext f)) (fs/regular-file? f))
          :let [text (slurp f)]

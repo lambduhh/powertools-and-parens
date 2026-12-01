@@ -4,7 +4,7 @@ title: "Content model"
 description: "The EDN files every Power Tools & Parens page is built from, and how page state is derived from them."
 tags: [nooks-and-parens, data]
 created: 2026-11-24
-modified: 2026-11-28
+modified: 2026-12-01
 ai_assisted: "Claude via Claude Desktop (Claude Design); updated by Claude Code"
 session: unrecorded
 tools: unrecorded
@@ -36,6 +36,10 @@ Every page is built from the EDN files in `data/`. A daily update is a data edit
  :cta/discord        {:url "https://discord.clojure.camp"}
  :template/public?   false      ; flip to true only when the template repo is public with "Use this template" on
  :template/url       "https://github.com/lambduhh/clojure-template-aoc"
+ :share/home-title   "…"        ; the home page <title> and og:title ("… · Power Tools & Parens"); the nav label stays "Home"
+ :share/description  "…"        ; meta description and og:description on every page, and posts without Description:
+ :share/image-alt    "…"        ; og:image:alt for assets/share/card.png (bb share:image)
+                                ; each a string (final) or {:draft "…"} (placeholder; bb check fails while any is a draft)
  :aoc/year           2026
  :aoc/days           12}        ; assumed; Advent of Code hasn't published a count for 2026
 ```
