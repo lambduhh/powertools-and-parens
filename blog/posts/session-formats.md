@@ -32,7 +32,7 @@ This matters more as more code gets written with AI help. When less of the code 
 
 ## The menu
 
-The full guide is on the hub: <a href="/powertools-and-parens/formats/">Session formats</a>. It lists 30 formats for a 40-minute session, in six groups:
+The full guide is on the hub: <a href="/powertools-and-parens/formats/">Session formats</a>. It lists 40 formats for a 40-minute session, in seven groups:
 
 | Group | The shape | Examples |
 |---|---|---|
@@ -41,6 +41,7 @@ The full guide is on the hub: <a href="/powertools-and-parens/formats/">Session 
 | Hands-on coding | People write or read code during the session. | Pairing, mob, live coding, kata |
 | Review & reflection | Looking at something that already exists and learning from it. | RFC review, code review, postmortem |
 | Reading & study | Shared homework, discussed together. | Paper club, case study |
+| Thinking & design tactics | Work through a real problem together on a shared board. | Five whys, how might we...?, decision matrix review |
 | Onboarding & social | Lower the barrier, build the room. | Onboarding, trivia, code golf |
 
 Use it whichever way suits you: as a menu for a team, or as a list of session ideas for a Clojure meetup.

@@ -203,8 +203,8 @@
       :format/name "Hypothesis statement"
       :format/text "Turn your riskiest assumptions into testable statements: because we saw this, we believe that, and we'll know we're right or wrong when we see this feedback. Use to swap opinion and politics for evidence, and to decide what to test first."}
      {:format/id :how-might-we
-      :format/name "How might we…"
-      :format/text "While the group reviews research or hears from an expert, everyone rewrites each problem they hear as a \"How might we…?\" question, then the group clusters and prioritizes them. Use to turn a daunting problem into questions that invite more than one solution."}
+      :format/name "How might we...?"
+      :format/text "While the group reviews research or hears from an expert, everyone rewrites each problem they hear as a \"How might we...?\" question, then the group clusters and prioritizes them. Use to turn a daunting problem into questions that invite more than one solution."}
      {:format/id :five-whys
       :format/name "Five whys"
       :format/text "Start from a problem and ask \"why?\" five times, folding each answer into the next question, until you reach a root cause. Use after something unexpected, so you fix the cause and not just the symptom. A natural companion to a postmortem."}
