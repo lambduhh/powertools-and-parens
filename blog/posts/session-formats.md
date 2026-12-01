@@ -4,13 +4,9 @@ Tags: formats, facilitation
 
 <!--
   Drafting notes (HTML comments don't show on the page):
-  - AI-drafted from Jordan's formats guide (data/formats.edn :formats/guide)
-    on 2026-11-30, for Jordan to rewrite. Every format name and "use it when"
-    below comes from the guide; the framing paragraphs are new.
   - Linked from the announcement's [FORMATS] reference, so it is published
     (no Preview line). To hold it back, add "Preview: true" AND remove that
-    reference, or move this file to blog/drafts/ (post-list puts every post
-    in blog/posts on the Learn page, previews included).
+    reference.
   - An "end-of-preview" HTML comment marks where the excerpt on the blog index stops.
   - The site adds one next step (the Slack button) under every post.
 -->

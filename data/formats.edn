@@ -238,8 +238,7 @@
       :format/text "A playful challenge with a competitive edge (shortest solution, trickiest puzzle). Use for pure fun and to flex the parts of the brain that normal work doesn't."}]}]
 
   :guide/heuristics-title "Picking a format (quick heuristics)"
-  ;; Drafted 2026-11-30 from the two draft blog posts (Freire's banking vs
-  ;; problem-posing; "leg day for your brain"), for Jordan to edit.
+  ;; The intro above the heuristics, which open the page.
   :guide/heuristics-lede "Sitting through slides isn't the same as learning. A talk can start a conversation, but it can't be one: the learning happens when people ask \"why?\", try things, get stuck and figure it out together. And as more of our everyday thinking gets handed to tools, sessions like these are where we get to practice it on purpose. So before you pick a format, ask what you want people to do in the room. Some quick tests:"
   :guide/heuristics
   [{:heuristic/q "Is the value in seeing or doing?"

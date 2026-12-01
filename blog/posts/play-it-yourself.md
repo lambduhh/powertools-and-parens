@@ -5,89 +5,6 @@ Preview: true
 
 <!--
   Drafting notes (HTML comments don't show on the page):
-  - AI-drafted 2026-11-30 from Jordan's framing notes and highlighted pages of
-    The Courage to Create (pp. 12-70) and Pedagogy of the Oppressed (pp. 83-86,
-    92-95, 120-125), for Jordan to review. Page numbers are from Jordan's
-    copies; other editions paginate differently.
-  - 2026-11-30: the two-part split was merged back into this one post, in
-    Jordan's order: leg day, the authors, The Courage to Create, Pedagogy of
-    the Oppressed, Clojure Camp, "So what am I changing?", Advent of Code.
-    pedagogy-of-the-oppressed.md was deleted; the pre-merge copies of both
-    files are in notes/backups/.
-  - TITLE: "Play it yourself: Rollo May, Paulo Freire and practicing on
-    purpose" (Jordan, 2026-11-30). File renamed from leg-day-for-your-brain.md
-    to play-it-yourself.md to match.
-  - 2026-11-30: metaphor changed to music practice, to match the
-    announcement's music lessons. The bartender / steps story stays; "leg
-    day" stays once, as a joke. Every music call-back is a draft span:
-    the "Practice on purpose" heading (no span: headings get ids from their
-    text), the scales / Suno paragraph, the "how to commit 2 encounter?"
-    answer (music AND the walk, per Jordan), "practice plan", the
-    "Practice on purpose." bullet, and "practice with us".
-  - AI-written in the merge (not from Jordan's text), keep or rewrite:
-    * the opening paragraph above end-of-preview;
-    * the "## The authors" heading and the "### Paulo Freire" heading;
-    * "(Later on I'll get to the 'human part'...)" in May's bio;
-    * "(that's Freire's metaphor; more on it below)" after "deposit";
-    * "Rich Hickey has a phrase for this..." in "OK Socrates";
-    * the "Freire's book had already named the problem" rewording;
-    * "And here's what I'm changing about how I teach:";
-    * the whole "Why Advent of Code?" section, marked <span class="draft">,
-      drafted from Jordan's notes (Brené Brown, ikigai, values of curiosity /
-      communication / creativity, strengths of communication / social
-      connection / strategic thinking, "very Aquarius of me").
-  - CHECK BEFORE PUBLISHING:
-    * "2 years ago, pre-Claude Opus 4.5" became "a whole year ago": Opus
-      4.5 came out on 2025-11-24.
-    * Literacy: NCES PIAAC 2023 (released 2024-12-10). Lowest levels 19% ->
-      28% of US adults 16-65. NCES notes 2023 was tablet-only.
-    * Steps: Church et al. 2011, PLoS ONE: work-related energy expenditure
-      down by more than 100 calories a day since 1960.
-    * Phaedrus quote: Jowett translation (MIT Classics).
-    * Heisenberg's "uncertain in the impulses of the spirit" is his retelling
-      of a Zhuangzi parable in "The Representation of Nature in Contemporary
-      Physics" (Daedalus, 1958). The "machine heart" wording comes from
-      secondary quotes of that essay, not from the JSTOR copy itself.
-      Translations differ.
-    * Rollo May bio (1909-1994, TB sanatorium, 1975, named after Tillich's
-      The Courage to Be, grouped with Maslow) is from Wikipedia.
-    * Freire bio facts (1921, Recife, 300 harvesters / 45 days / 1962, 70
-      days in jail, Chile, 1968 / 1970 / 1974) come from Wikipedia's Paulo
-      Freire page. Many sources say the 45-day literacy experiment was in
-      Angicos in 1963. Wikipedia says 1962 and doesn't name the town, so the
-      town is left out.
-    * The "act of depositing" quote is from chapter 2 and is NOT in the
-      screenshots. Check the wording against your copy.
-    * Freire's "mutual trust" quote is from ch. 3, p. 91 in the 30th
-      anniversary edition. It's NOT in your screenshots; check your copy.
-    * Rich Hickey quotes are from the Design in Practice transcript
-      (matthiasn/talk-transcripts @ 773d299). "You are not your idea" is
-      quoted from that talk; check the exact wording if you quote it.
-    * Teaching Clojure Together quotes come from the talk sheet
-      (clj-devrel notes/, "Teaching Clojure Together - The Sheet"):
-      - Raf's "transmitting knowledge" opener, mob and peer-learning lines are
-        in raf-latest and the 2024-10-21/22 tabs.
-      - Workshop plan: "Highs and Lows" = Teaching Tech Together intro
-        exercise; "father watsons questions"; misconception "lecturing is
-        effective teaching". The outro tab sends people to TTT.
-    * Brené Brown's "living into our values" is from Dare to Lead (2018).
-      Check the wording if you keep it.
-    * Ikigai: Wikipedia glosses it as a "reason for being". The four-circle
-      Venn diagram people share is a later Western adaptation, so the draft
-      doesn't use it.
-    * The Lee et al. CHI 2025 survey was cut by Jordan; no longer in the text.
-  - AI-added asides in your voice, not from your notes. Keep or cut:
-    "Software in 2026, anyone?", "I had to look that one up", "I'm not
-    going full gardener", "Imagine if he'd seen a sloppypasta pipeline",
-    the "chatbot that's never unsure" line after "OK Socrates", "As a
-    skater, I felt that one", and the leg-day answer to "how to commit 2
-    encounter?", and the closing "Come think with us".
-  - Left out on purpose (personal margin notes): "ADHD hyperfixation"
-    (p. 44), the relationship notes on pp. 18-19. "See Brené Brown" (p. 17)
-    is now used in the Advent of Code section.
-  - Your "w/ example in Teach Together" margin note (p. 122) still has no
-    match: Claude didn't find a matching example in the sheet or in TTT's
-    "Teach Together" section (that one is about co-teaching models).
   - Preview: true keeps this post off the blog index, tags, feeds and the
     Learn page. It's still reachable at its URL. Delete the line to publish;
     don't write "Preview: false".
@@ -311,7 +228,7 @@ The point of the <a href="/powertools-and-parens/formats/">formats guide</a> isn
 
 Here's what I'm changing about how I practice:
 
-- **<span class="draft">Practice on purpose.</span>** Put time on the calendar to think and make with no tools: a puzzle, a REPL and me. Then put time on the calendar for the opposite: dialogue, trust building, encounter and play, with other people.
+- **Practice on purpose.** Put time on the calendar to think and make with no tools: a puzzle, a REPL and me. Then put time on the calendar for the opposite: dialogue, trust building, encounter and play, with other people.
 - **Ask May's question about my tools.** Is this one an *extension* of my consciousness, or a *protection* from it?
 - **Commit in spite of doubt.** Hold my ideas firmly enough to share them and loosely enough to be wrong.
 
