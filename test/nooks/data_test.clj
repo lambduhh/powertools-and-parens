@@ -91,7 +91,10 @@
         entry-ids (map :format/id entries)]
     (is (every? string? [(:guide/title guide) (:guide/lede guide) (:guide/variety guide)
                          (:guide/favorites-title guide) (:guide/favorites-lede guide)
-                         (:guide/menu-lede guide) (:guide/heuristics-title guide)]))
+                         (:guide/menu-lede guide) (:guide/heuristics-title guide)
+                         (:guide/heuristics-lede guide)]))
+    (is (every? (comp string? :format/text) (filter #(= :extra (:format/source %)) pool))
+        "every :extra format has a description")
     (is (= (count entry-ids) (count (set entry-ids))) "no duplicate guide entries")
     (doseq [{:group/keys [id title blurb formats]} (:guide/groups guide)]
       (testing id

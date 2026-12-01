@@ -50,11 +50,14 @@
    :format/good-for "Surface cool stuff people are building"}
   ;; Show an overcomplicated, vibe-coded solution, then fix it: the lesson is
   ;; which questions to ask.
-  {:format/id :how-not-to-solve :format/source :extra}
+  {:format/id :how-not-to-solve :format/source :extra
+   :format/text "We start from an overcomplicated, vibe-coded solution that technically works, then take it apart together. Use to practice the questions that matter in review: what is this doing, do we need it, and what's the simpler shape?"}
   ;; The same puzzle solved in Clojure and one other language. Never named in a
   ;; heading; the guest isn't named until they've agreed.
-  {:format/id :side-by-side     :format/source :extra}
-  {:format/id :datomic          :format/source :extra}]
+  {:format/id :side-by-side     :format/source :extra
+   :format/text "The same puzzle, solved in Clojure and in one other language, next to each other. Use to see what changes when the language does (and what doesn't), and to borrow good ideas in both directions."}
+  {:format/id :datomic          :format/source :extra
+   :format/text "Load the puzzle input into Datomic as facts, then solve it with Datalog queries instead of loops. Use to get hands-on with Datomic on a problem small enough to fit in your head, and to see a different way of thinking about data."}]
 
  :formats/guide
  {:guide/title "Learning 40min session formats — a guide"
@@ -192,29 +195,11 @@
       :format/text "A playful challenge with a competitive edge (shortest solution, trickiest puzzle). Use for pure fun and to flex the parts of the brain that normal work doesn't."}]}]
 
   :guide/heuristics-title "Picking a format (quick heuristics)"
+  ;; Drafted 2026-11-30 from the two draft blog posts (Freire's banking vs
+  ;; problem-posing; "leg day for your brain"), for Jordan to edit.
+  :guide/heuristics-lede "Sitting through slides isn't the same as learning. A talk can start a conversation, but it can't be one: the learning happens when people ask \"why?\", try things, get stuck and figure it out together. And as more of our everyday thinking gets handed to tools, sessions like these are where we get to practice it on purpose. So before you pick a format, ask what you want people to do in the room. Some quick tests:"
   :guide/heuristics
   [{:heuristic/q "Is the value in seeing or doing?"
     :heuristic/a "Seeing → demo, live coding. Doing → workshop, pairing, mob, kata."}
    {:heuristic/q "Lower the bar often."
-    :heuristic/a "Lightning talks, show & tell, and AMAs are the easiest on-ramps for first-time contributors."}]}
-
- ;; Where the two terms in the managers note come from. URLs checked (HTTP 200)
- ;; on 2026-11-24.
- :formats/sources
- [{:source/term   "comprehension debt"
-   :source/title  "Comprehension debt: the ticking time bomb of LLM-generated code"
-   :source/author "Jason Gorman"
-   :source/date   "2025-09-30"
-   :source/url    "https://codemanship.wordpress.com/2025/09/30/comprehension-debt-the-ticking-time-bomb-of-llm-generated-code/"}
-  {:source/term   "comprehension debt"
-   :source/title  "Comprehension debt"
-   :source/author "Addy Osmani"
-   :source/date   "2026"
-   :source/url    "https://addyosmani.com/blog/comprehension-debt/"}
-  {:source/term   "cognitive debt"
-   :source/title  "Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task"
-   :source/author "Kosmyna et al., MIT Media Lab"
-   :source/date   "2025"
-   :source/url    "https://arxiv.org/abs/2506.08872"
-   ;; A preprint, and contested: keep the commentary next to it.
-   :source/caveat-url "https://arxiv.org/abs/2601.00856"}]}
+    :heuristic/a "Lightning talks, show & tell, and AMAs are the easiest on-ramps for first-time contributors."}]}}
