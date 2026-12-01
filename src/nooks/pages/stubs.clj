@@ -43,13 +43,14 @@
    (when pool (pool-facts lang (pool-by-id pool)))])
 
 (defn formats
-  "/formats/: Jordan's session formats guide (data/formats.edn :formats/guide),
-  then this campaign's additions to the pool and the managers note. The
+  "/formats/: the quick heuristics for picking a format, Jordan's session
+  formats guide (data/formats.edn :formats/guide), then this campaign's
+  additions to the pool, each with its :format/text. The
   favorites table is built from the pool's :favorite formats, so its names are
   the same labels the schedule uses."
   [ctx]
   (let [lang (:lang ctx)
-        {:formats/keys [pool guide sources]} (get-in ctx [:data :formats])
+        {:formats/keys [pool guide]} (get-in ctx [:data :formats])
         pool-by-id (into {} (map (juxt :format/id identity)) pool)
         entries    (mapcat :group/formats (:guide/groups guide))
         ;; Where a pool format's row in the table links: its first guide entry
@@ -57,6 +58,13 @@
         entry-for  (fn [pool-id] (some #(when (= pool-id (:format/pool %)) (:format/id %)) entries))]
     (c/stub-page ctx :formats :formats/intro
                  [:div.prose.guide
+                  ;; Heuristics first: how to choose, before the menu to choose from.
+                  [:h2#heuristics (:guide/heuristics-title guide)]
+                  [:p (:guide/heuristics-lede guide)]
+                  [:ul
+                   (for [{:heuristic/keys [q a]} (:guide/heuristics guide)]
+                     [:li [:b q] " " a])]
+
                   [:h2 (:guide/title guide)]
                   [:p (:guide/lede guide)]
                   [:ul
@@ -79,32 +87,29 @@
                        [:td good-for]])]]
                   [:p (:guide/menu-lede guide)]
 
-                  (for [{:group/keys [id title blurb formats]} (:guide/groups guide)]
+                  (for [{:group/keys [id title blurb formats credits]} (:guide/groups guide)]
                     [:section {:aria-labelledby (str "group-" (name id))}
                      [:h3 {:id (str "group-" (name id))} title]
                      [:p.blurb blurb]
-                     [:ul.format-list (for [e formats] (guide-entry lang pool-by-id e))]])
+                     ;; Where a group's formats come from, when they're someone else's.
+                     (when (seq credits)
+                       [:p.credit (t lang :formats/adapted-from) " "
+                        (interpose ", "
+                                   (for [{:credit/keys [title by url]} credits]
+                                     (list [:a {:href url} [:i title]] " (" by ")")))
+                        "."])
+                     [:ul.format-list (for [e formats] (guide-entry lang pool-by-id e))]])]
 
-                  [:h3#heuristics (:guide/heuristics-title guide)]
-                  [:ul
-                   (for [{:heuristic/keys [q a]} (:guide/heuristics guide)]
-                     [:li [:b q] " " a])]]
-
-                 [:section {:aria-labelledby "extras"}
-                  [:h2#extras (t lang :formats/extras-heading)]
+                 ;; No visible heading (Jordan, 2026-11-30); the aria-label keeps
+                 ;; the list named for screen readers.
+                 [:section {:aria-label (t-str lang :formats/extras-heading)}
                   [:ul.format-list
-                   (for [{:format/keys [id source] :as f} pool
+                   (for [{:format/keys [id source text] :as f} pool
                          :when (= :extra source)]
                      [:li {:id (format-anchor id)}
                       [:h3 (t lang (keyword "format" (name id)))]
-                      (pool-facts lang f)])]]
-
-                 [:h2 (t lang :formats/managers-heading)]
-                 [:p (t lang :formats/managers)]
-                 [:ul
-                  (for [{:source/keys [term title author date url caveat-url]} sources]
-                    [:li [:b term] ": " [:a {:href url} title] ", " author ", " date
-                     (when caveat-url (list " (" [:a {:href caveat-url} (t lang :formats/caveat)] ")"))])])))
+                      (when text [:p text])
+                      (pool-facts lang f)])]])))
 
 (defn calendar
   "Stub until the tool wall lands: the shop-hours sign and the full schedule."

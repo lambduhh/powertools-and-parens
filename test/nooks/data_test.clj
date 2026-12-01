@@ -91,13 +91,20 @@
         entry-ids (map :format/id entries)]
     (is (every? string? [(:guide/title guide) (:guide/lede guide) (:guide/variety guide)
                          (:guide/favorites-title guide) (:guide/favorites-lede guide)
-                         (:guide/menu-lede guide) (:guide/heuristics-title guide)]))
+                         (:guide/menu-lede guide) (:guide/heuristics-title guide)
+                         (:guide/heuristics-lede guide)]))
+    (is (every? (comp string? :format/text) (filter #(= :extra (:format/source %)) pool))
+        "every :extra format has a description")
     (is (= (count entry-ids) (count (set entry-ids))) "no duplicate guide entries")
     (doseq [{:group/keys [id title blurb formats]} (:guide/groups guide)]
       (testing id
         (is (keyword? id))
         (is (string? title))
         (is (string? blurb))
+        (is (every? #(and (string? (:credit/title %)) (string? (:credit/by %))
+                          (str/starts-with? (:credit/url %) "https://"))
+                    (:group/credits (first (filter #(= id (:group/id %)) (:guide/groups guide)))))
+            "credits, when a group has them, are a title, an author and an https link")
         (is (seq formats))))
     (doseq [{:format/keys [id name text pool favorite?] :as e} entries]
       (testing id

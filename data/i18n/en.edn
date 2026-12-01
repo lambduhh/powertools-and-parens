@@ -112,14 +112,12 @@
  :formats/col-format     "Format"
  :formats/col-good-for   "Good for"
  :formats/extras-heading "This December's additions"
+ :formats/adapted-from   "Adapted from"
  :calendar/formats-link  "About the session formats"
  :formats/length         "Length"
  :formats/people         "People"
  :formats/prepare        "What to prepare"
  :formats/example        "Example recording"
- :formats/managers-heading "For managers"
- :formats/managers       "A guide to leading technical conversations that keep humans in the loop, against cognitive debt and comprehension debt."
- :formats/caveat         "a contested preprint; see the commentary"
 
  ;; Stub pages (MVP). Each is a placeholder until its phase.
  :stub/today-link       "Go to today"

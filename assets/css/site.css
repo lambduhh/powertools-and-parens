@@ -293,6 +293,7 @@ figure.diagram figcaption{font-size:14px;margin-top:6px}
    Black on white and muted on paper only (checked pairs). */
 .chip.fav{background:var(--white);vertical-align:middle;margin-left:4px}
 .guide .blurb{color:var(--muted);font-style:italic;margin-top:0}
+.guide .credit{color:var(--muted);font-size:14px;margin-top:-6px}
 ul.format-list{list-style:none;padding-left:0}
 .format-list>li{border-top:2px solid var(--tan);padding:10px 0}
 .format-list h3,.format-list h4{font-size:16px;margin:0 0 4px}
