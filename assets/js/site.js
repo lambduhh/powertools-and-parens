@@ -102,12 +102,21 @@
     var nav = perf && perf.getEntriesByType && perf.getEntriesByType('navigation')[0];
     if (nav && nav.type === 'reload') return false;
     var r = document.referrer;
+    if (fromGo(r)) return true;
     return !(r === root || r.indexOf(root + '/') === 0);
   }
 
+  // /go/<slug>/ pages forward to a tagged URL (nooks.pages.go). The hop isn't
+  // counted, and a visit that came through one is a landing on the next page,
+  // with no referrer: the ref tag already says where it came from.
+  var GO = root + '/go/';
+  function fromGo(r) { return r.indexOf(GO) === 0; }
+  if ((location.origin + location.pathname).indexOf(GO) === 0) return;
+
   function pageview() {
     var c = campaignParams();
-    var hit = { p: location.pathname, t: document.title, r: document.referrer };
+    var r = fromGo(document.referrer) ? '' : document.referrer;
+    var hit = { p: location.pathname, t: document.title, r: r };
     if (c.keep.length) hit.q = '?' + c.keep.join('&');
     send(hit);
     if (isLanding()) window.npCount('land:' + location.pathname);

@@ -212,7 +212,8 @@
 (defn- check-twins [{:keys [out-dir]} files]
   (for [f files
         :let [rel (str/replace (str (fs/relativize out-dir f)) java.io.File/separator "/")]
-        :when (not (re-find #"^(pt-br|blog)/|^404\.html$" rel))
+        ;; go/ pages are campaign redirects, not content (nooks.pages.go).
+        :when (not (re-find #"^(pt-br|blog|go)/|^404\.html$" rel))
         :when (not (fs/exists? (fs/path out-dir "pt-br" rel)))]
     (str rel ": no /pt-br/ twin")))
 

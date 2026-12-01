@@ -39,6 +39,9 @@ Every page is built from the EDN files in `data/`. A daily update is a data edit
  :share/home-title   "…"        ; the home page <title> and og:title ("… · Power Tools & Parens"); the nav label stays "Home"
  :share/description  "…"        ; meta description and og:description on every page, and posts without Description:
  :share/image-alt    "…"        ; og:image:alt for assets/share/card.png (bb share:image)
+ :go/campaign        "aoc26"    ; campaign name on every /go/ link
+ :go/links           {"li" "/" "li-blog" {:to "/blog/announcement.html" :ref "li" :title "…"}}
+                                ; /go/<slug>/ → target?campaign=…&ref=… (ref defaults to the slug); nooks.pages.go
                                 ; each a string (final) or {:draft "…"} (placeholder; bb check fails while any is a draft)
  :aoc/year           2026
  :aoc/days           12}        ; assumed; Advent of Code hasn't published a count for 2026
