@@ -16,5 +16,13 @@
  :template/public?   true       ; public with "Use this template" on (checked 2026-11-24, gh repo view: isTemplate true)
  :template/url       "https://github.com/lambduhh/clojure-template-aoc"
  :analytics/goatcounter "powertools-and-parens"  ; GoatCounter site code (powertools-and-parens.goatcounter.com); nil = no analytics (docs/analytics.md)
+ ;; Landing-page banner for the State of Clojure survey (Jordan, 2026-11-30).
+ ;; clojure.org says it "will close Nov 30" with no time or zone
+ ;; (https://clojure.org/news/2026/11/09/clojure-survey-2026), so the banner
+ ;; stays up to the end of Nov 30 anywhere on Earth (12:00 UTC on 1 Dec) and
+ ;; is gone from every build after that. nil = no banner.
+ :survey/banner      {:url    "https://www.surveymonkey.com/r/clojure2026"
+                      :closes #inst "2026-12-01T12:00:00Z"}
+ :aoc/url            "https://adventofcode.com/2026"   ; the landing intro links "Advent of Code" here, in a new tab (Jordan, 2026-11-30)
  :aoc/year           2026
  :aoc/days           12}

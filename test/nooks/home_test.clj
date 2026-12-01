@@ -59,3 +59,21 @@
     (is (re-find #"All 12 days are out\." en))
     (is (not (re-find #"puzzle-card|class=\"battery\"" en))
         "\"All 12 days are out.\" says it; no card or battery")))
+
+(deftest survey-banner-and-aoc-link
+  (testing "the survey banner shows until the end of Nov 30 anywhere on Earth"
+    (let [{:keys [en]} (home-at "2026-11-30T12:00:00Z")]
+      (is (re-find #"<p class=\"notice survey\">The State of Clojure 2026 survey is open until Mon 30 Nov\. <a href=\"https://www.surveymonkey.com/r/clojure2026\">Take the survey</a></p>" en))))
+  (testing "and is gone from builds after it closes"
+    (let [{:keys [en]} (home-at "2026-12-01T12:00:00Z")]
+      (is (not (re-find #"surveymonkey|class=\"notice survey\"" en)))))
+  (testing "\"Advent of Code\" in the intro opens adventofcode.com in a new tab, and says so"
+    (let [{:keys [en]} (home-at "2026-12-07T12:00:00Z")]
+      (is (re-find #"<p class=\"intro\"><a href=\"https://adventofcode.com/2026\" rel=\"noopener noreferrer\" target=\"_blank\">Advent of Code<span class=\"sr-only\"> \(opens in a new tab\)</span></a> is a small puzzle every day" en)))))
+
+(deftest start-page-skip-link-comes-first
+  (let [{:keys [out]} (home-at "2026-11-30T12:00:00Z")
+        start (slurp (str (fs/path out "start" "index.html")))]
+    (is (re-find #"<p class=\"diagram-skip\"><a href=\"#after-diagram\">Skip the flowchart</a></p><figure class=\"diagram\">" start)
+        "the skip link sits above the flowchart, not in its caption")
+    (is (re-find #"id=\"after-diagram\"" start) "and its target exists")))
