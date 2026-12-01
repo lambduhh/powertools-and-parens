@@ -245,8 +245,10 @@
         [:meta {:name "referrer" :content "strict-origin-when-cross-origin"}]
         ;; Where site.js sends counts. Absent when analytics is off, so site.js
         ;; sends nothing. A <meta>, because the CSP forbids inline scripts.
+        ;; data-base tells site.js where this site ends on a shared origin
+        ;; (other github.io project sites), for landings and outbound clicks.
         (when-let [o (analytics-origin site)]
-          [:meta {:name "np-count" :content (str o "/count")}])
+          [:meta {:name "np-count" :content (str o "/count") :data-base (:site/base-path site)}])
         [:meta {:name "viewport" :content "width=device-width, initial-scale=1"}]
         [:title title]
         (when description [:meta {:name "description" :content description}])

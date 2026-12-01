@@ -140,7 +140,7 @@ Some sessions will be recorded. Recordings go up on [ClojureTV](https://www.yout
 <dt id="ref-discord">[DISCORD]</dt>
 <dd>"Clojure Camp Discord", <a href="https://discord.clojure.camp">https://discord.clojure.camp</a>.</dd>
 <dt id="ref-template">[TEMPLATE]</dt>
-<dd>"clojure-template-aoc", <a href="https://github.com/lambduhh/clojure-template-aoc">https://github.com/lambduhh/clojure-template-aoc</a>. Its guides on the hub: <a href="/powertools-and-parens/start/">Start here</a> and <a href="/powertools-and-parens/learn/">Learn</a>.</dd>
+<dd>"clojure-template-aoc", <a href="https://github.com/lambduhh/clojure-template-aoc" data-count="template">https://github.com/lambduhh/clojure-template-aoc</a>. Its guides on the hub: <a href="/powertools-and-parens/start/">Start here</a> and <a href="/powertools-and-parens/learn/">Learn</a>.</dd>
 <dt id="ref-research">[RESEARCH]</dt>
 <dd>"clojure-aoc-research": the analysis, with Datomic Local and Datalog, <a href="https://github.com/lambduhh/clojure-aoc-research">https://github.com/lambduhh/clojure-aoc-research</a>.</dd>
 <dt id="ref-datasets">[DATASETS]</dt>

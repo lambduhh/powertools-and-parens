@@ -46,8 +46,14 @@
         html #(str (hiccup2.core/html (:hiccup (tpl/render-markdown :en %1 identity {:template-url %2}))))]
     (testing "bold **Use this template** links once to the repo page"
       (let [out (html "Click **Use this template** on GitHub." url)]
-        (is (re-find #"<a href=\"https://github.com/x/template\"><strong>Use this template</strong></a>" out))
+        (is (re-find #"<a data-count=\"template\" href=\"https://github.com/x/template\"><strong>Use this template</strong></a>" out)
+            "counted as the `template` event")
         (is (= 1 (count (re-seq #"<a " out))))))
+    (testing "a plain Markdown link to the repo's front page is counted too"
+      (is (re-find #"<a data-count=\"template\" href=\"https://github.com/x/template/\">"
+                   (html "[the template](https://github.com/x/template/)" url))))
+    (testing "a link to a file in the repo isn't the template CTA"
+      (is (not (re-find #"data-count" (html "[deps](https://github.com/x/template/blob/abc/deps.edn)" url)))))
     (testing "no link while the template is private (no url)"
       (is (not (re-find #"<a " (html "Click **Use this template**." nil)))))
     (testing "plain text and other bold text are left alone"

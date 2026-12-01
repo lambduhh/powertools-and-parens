@@ -131,6 +131,20 @@
   (when (and (not (:template/public? site)) (str/includes? html "clojure-template-aoc"))
     ["links the template repo while :template/public? is false"]))
 
+(defn- check-template-counted
+  "Every link to the template repo's front page carries data-count=\"template\".
+  site.js would otherwise count it as out:github.com/…, and the `template`
+  event, the hub's activation signal, would undercount. Until 2026-12-01 only
+  the Learn page's link was counted (docs/analytics.md). Links into the repo
+  (a file, a blob at a SHA) are fine as out: events."
+  [{:keys [site]} html]
+  (when-let [url (:template/url site)]
+    (let [root (re-pattern (str "\\shref=\"" (java.util.regex.Pattern/quote url) "/?\""))]
+      (for [tag (re-seq #"<a\b[^>]*>" (strip-comments html))
+            :when (re-find root tag)
+            :when (not (re-find #"\sdata-count=\"template\"" tag))]
+        (str "template link without data-count=\"template\": " tag)))))
+
 (defn- check-guests [{:keys [unconfirmed]} html]
   (for [g unconfirmed :when (str/includes? (strip-tags html) g)]
     (str "names an unconfirmed guest: " g)))
@@ -190,7 +204,7 @@
 
 (def page-checks
   [check-primary check-external-loads check-csp-origins check-links check-anchors check-template-gate
-   check-guests check-unannounced check-forbidden-words check-no-employer check-internal-links check-img-svg check-lang])
+   check-template-counted check-guests check-unannounced check-forbidden-words check-no-employer check-internal-links check-img-svg check-lang])
 
 ;; ---- Site-wide checks ------------------------------------------------------
 

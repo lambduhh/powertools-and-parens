@@ -46,6 +46,20 @@
   (is (nil? (run #'nooks.check/check-template-gate "<a href=\"https://github.com/lambduhh/clojure-template-aoc\">t</a>"
                  {:site {:template/public? true}}))))
 
+(deftest template-counted
+  (let [site {:site {:template/url "https://github.com/lambduhh/clojure-template-aoc"}}
+        chk  #'nooks.check/check-template-counted]
+    (is (run chk "<a href=\"https://github.com/lambduhh/clojure-template-aoc\">t</a>" site))
+    (is (run chk "<a class=\"x\" href=\"https://github.com/lambduhh/clojure-template-aoc/\">t</a>" site)
+        "trailing slash is still the front page")
+    (is (nil? (run chk "<a href=\"https://github.com/lambduhh/clojure-template-aoc\" data-count=\"template\">t</a>" site)))
+    (is (nil? (run chk "<a data-count=\"template\" href=\"https://github.com/lambduhh/clojure-template-aoc\">t</a>" site))
+        "attribute order doesn't matter")
+    (is (nil? (run chk "<a href=\"https://github.com/lambduhh/clojure-template-aoc/blob/abc/deps.edn\">f</a>" site))
+        "a file in the repo is an out: event, not the template CTA")
+    (is (nil? (run chk "<!-- <a href=\"https://github.com/lambduhh/clojure-template-aoc\">t</a> -->" site))
+        "links in comments aren't followable")))
+
 (deftest guests
   (is (run #'nooks.check/check-guests "<p>With Ada Lovelace</p>" {:unconfirmed ["Ada Lovelace"]}))
   (is (nil? (run #'nooks.check/check-guests "<p>To be announced</p>" {:unconfirmed ["Ada Lovelace"]}))))
