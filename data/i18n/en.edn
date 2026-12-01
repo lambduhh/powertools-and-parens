@@ -43,7 +43,13 @@
 
  ;; Landing
  ;; The landing dialog's explainer, under the positioning line (Jordan's QA, 2026-11-28).
- :home/intro            "Advent of Code is a small puzzle every day in December, and it's way more fun with friends. This is where we do it in Clojure: sessions to solve together, how-tos for the libraries people actually reach for, and a Workbench to try Clojure with nothing to install."
+ ;; %s is :home/intro-aoc, rendered as a link to :aoc/url (Jordan, 2026-11-30).
+ :home/intro            "%s is a small puzzle every day in December, and it's way more fun with friends. This is where we do it in Clojure: sessions to solve together, how-tos for the libraries people actually reach for, and a Workbench to try Clojure with nothing to install."
+ :home/intro-aoc       "Advent of Code"
+ ;; Survey banner (Jordan, 2026-11-30). %s is the :home/survey-link link.
+ :home/survey           "Please complete the State of Clojure 2026 survey! %s"
+ :home/survey-link      "Take the survey"
+ :label/new-tab         "(opens in a new tab)"
  :home/intro-template   "Want your own setup? Grab the template."
  :home/intro-blog       "Why I built this"
  ;; Today panel in December: puzzle link card and battery meter (Jordan's QA, 2026-11-28).

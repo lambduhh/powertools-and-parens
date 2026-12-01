@@ -113,7 +113,7 @@ That analysis is where some of the how-to guides came from. The libraries that k
 
 <p class="body">December: twelve puzzles, and sessions to work through them together. The calendar is <a href="/powertools-and-parens/days/">here</a>.</p>
 
-Sessions run on weekdays from Friday 4 to Tuesday 22 December. What each one looks like is still taking shape, so details go up on the calendar as they're set.
+Sessions run on weekdays from Friday 4 to Tuesday 22 December. What each one looks like is still taking shape (<a href="#ref-formats">[FORMATS]</a>), so details go up on the calendar as they're set.
 
 Some sessions will be recorded. Recordings go up on [ClojureTV](https://www.youtube.com/@ClojureTV) (<a href="#ref-cljtv">[CLJTV]</a>) afterwards and link from here.
 
@@ -145,6 +145,8 @@ Some sessions will be recorded. Recordings go up on [ClojureTV](https://www.yout
 <dd>"clojure-aoc-research": the analysis, with Datomic Local and Datalog, <a href="https://github.com/lambduhh/clojure-aoc-research">https://github.com/lambduhh/clojure-aoc-research</a>.</dd>
 <dt id="ref-datasets">[DATASETS]</dt>
 <dd>Carvalho, T., "programming-language-vitality": the repo lists the analysis starts from, <a href="https://github.com/thiagooak/programming-language-vitality/tree/916e0f55bd44afe55382c9925f05cf3e243abfc8">https://github.com/thiagooak/programming-language-vitality</a> (commit 916e0f5).</dd>
+<dt id="ref-formats">[FORMATS]</dt>
+<dd>"More than a talk: session formats for technical conversations", <a href="/powertools-and-parens/blog/session-formats.html">https://lambduhh.github.io/powertools-and-parens/blog/session-formats.html</a>. The full guide: <a href="/powertools-and-parens/formats/">Session formats</a>.</dd>
 <dt id="ref-cljtv">[CLJTV]</dt>
 <dd>"ClojureTV", <a href="https://www.youtube.com/@ClojureTV">https://www.youtube.com/@ClojureTV</a>.</dd>
 <dt id="ref-hub">[HUB]</dt>

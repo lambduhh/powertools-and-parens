@@ -42,6 +42,11 @@
 
 ;; ---- Per day ---------------------------------------------------------------
 
+(defn before?
+  "as-of is strictly before t (an #inst or Instant)."
+  [as-of t]
+  (not (at-or-after? as-of t)))
+
 (defn unlocked? [as-of day] (at-or-after? as-of (:day/unlock day)))
 
 (defn open?
