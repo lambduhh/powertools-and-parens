@@ -199,13 +199,25 @@
     [:a {:href href} [:img {:src href :alt (t-str lang :template/diagram-alt)}]]
     [:figcaption [:a {:href href} (t lang :template/diagram-full)]]]))
 
-(defn- renderers [lang {:keys [diagram-href]}]
-  (let [html (fn [_ctx node]
+(defn- template-root? [template-url href]
+  (and template-url href (= (str/replace href #"/$" "") template-url)))
+
+(defn- renderers [lang {:keys [diagram-href template-url]}]
+  (let [;; The default renderer keeps only :href, so analytics names are added
+        ;; to its output. Links to the template's front page count as
+        ;; `template` (docs/analytics.md; enforced by check-template-counted).
+        link (fn [ctx node]
+               (let [a ((:link mdt/default-hiccup-renderers) ctx node)]
+                 (if (and (vector? a) (map? (second a)) (template-root? template-url (get-in node [:attrs :href])))
+                   (assoc-in a [1 :data-count] "template")
+                   a)))
+        html (fn [_ctx node]
                (let [s (md/node->text node)]
                  (cond (comment? s)       nil
                        (allowed-html? s)  (h/raw s)
                        :else              s)))]
     (assoc mdt/default-hiccup-renderers
+           :link        link
            :html-inline html
            :html-block  html
            :code (fn [ctx node]

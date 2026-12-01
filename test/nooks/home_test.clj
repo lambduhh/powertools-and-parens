@@ -30,7 +30,7 @@
     (testing "the new copy is final: no draft markers on the landing page"
       (is (not (re-find #"class=\"draft\"" en))))
     (testing "the explainer links the template and the announcement post"
-      (is (re-find #"<a href=\"https://github.com/lambduhh/clojure-template-aoc\">" en))
+      (is (re-find #"<a data-count=\"template\" href=\"https://github.com/lambduhh/clojure-template-aoc\">" en))
       (is (re-find #"<a href=\"/powertools-and-parens/blog/announcement.html\">" en))
       (is (fs/exists? (fs/path out "blog" "announcement.html")) "the linked post is built"))
     (testing "untranslated pt-BR: in words, faded, and not a link from English pages"

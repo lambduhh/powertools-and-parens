@@ -112,7 +112,7 @@
        ;; What the site is, for someone who just landed (Jordan's QA, 2026-11-28).
        [:p.intro (i18n/t-html lang :home/intro (aoc-link lang site))
         (when (:template/public? site)
-          (list " " [:a {:href (:template/url site)} (t lang :home/intro-template)]))]
+          (list " " [:a {:href (:template/url site) :data-count "template"} (t lang :home/intro-template)]))]
        (when-let [post (:site/intro-post site)]
          [:p.intro [:a {:href (layout/href ctx post)} (t lang :home/intro-blog)]])
        [:span.more {:aria-hidden "true"} "▼"]]
