@@ -2,6 +2,7 @@
   "Each bb check rule must catch a violation. A regex that never matches would
   otherwise pass every page silently."
   (:require [babashka.fs :as fs]
+            [hiccup2.core]
             [clojure.test :refer [deftest is testing]]
             [nooks.check]
             [nooks.denylist]
@@ -105,3 +106,13 @@
         ctx {:base "/n" :out-dir out :file (str (fs/path out "index.html"))}]
     (is (run #'nooks.check/check-links "<a href=\"/n/nope/\">x</a>" ctx) "the same link outside a comment fails")
     (is (nil? (run #'nooks.check/check-links "<!-- <a href=\"/n/nope/\">x</a> -->" ctx)) "a link inside an HTML comment isn't a link")))
+
+(deftest slack-signup-link
+  (let [btn  #(str (hiccup2.core/html (nooks.layout/primary-button {:data {:site %}})))
+        base {:cta/slack {:label "Join" :url "https://clojurians.net"} :cta/slack-signup "No account? Sign up"}]
+    (testing "button opens the channel: signup link under it, still one pill"
+      (let [html (btn (assoc base :cta/slack-channel "https://clojurians.slack.com/archives/C0GLTDB2T"))]
+        (is (re-find #"<a data-count=\"cta-slack-signup\" href=\"https://clojurians.net\">No account\? Sign up</a>" html))
+        (is (nil? (run #'nooks.check/check-primary html)))))
+    (testing "button already goes to signup: no second link"
+      (is (not (re-find #"cta-slack-signup" (btn base)))))))

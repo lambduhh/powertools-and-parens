@@ -141,14 +141,24 @@
 (defn primary-button
   "The page's one primary action. `bb check` fails a page with zero or two.
   data-count names the click for analytics (site.js); the page it was on is
-  sent along with it, so one name per kind is enough."
+  sent along with it, so one name per kind is enough.
+
+  When the Slack button opens the channel (:cta/slack-channel), a signed-out
+  visitor lands on Slack's sign-in page, which has no way to get an account.
+  So a plain-text signup link sits under it (Jordan, 2026-12-01). It isn't a
+  .pill, so the page still has exactly one primary button."
   ([ctx] (primary-button ctx :slack))
   ([ctx kind & [label]]
    (let [site (get-in ctx [:data :site])]
      (case kind
-       :slack   [:a.pill {:href (or (:cta/slack-channel site) (get-in site [:cta/slack :url]))
-                  :data-count "cta-slack"}
-                 (or label (get-in site [:cta/slack :label]))]
+       :slack   (let [channel (:cta/slack-channel site)
+                      signup  (get-in site [:cta/slack :url])]
+                  (list
+                   [:a.pill {:href (or channel signup) :data-count "cta-slack"}
+                    (or label (get-in site [:cta/slack :label]))]
+                   (when (and channel (:cta/slack-signup site))
+                     [:span.pill-note
+                      [:a {:href signup :data-count "cta-slack-signup"} (:cta/slack-signup site)]])))
        :discord [:a.pill {:href (get-in site [:cta/discord :url]) :data-count "cta-discord"} label]))))
 
 (defn crumbs [ctx & items]
