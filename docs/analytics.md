@@ -44,6 +44,8 @@ Tag a link you post with `?campaign=aoc26&ref=<channel>` (or the `utm_campaign`/
 
 Campaign hits are attributed to the page path without the query (`p` is `location.pathname`), so a tagged link doesn't split a page into several rows.
 
+**Prefer the short links: `/powertools-and-parens/go/<slug>/`** (Jordan, 2026-12-01). A `?ref=` URL survives only as long as nothing rewrites it, and LinkedIn's link card dropped it: the card follows the page's `og:url`, which is untagged. A `/go/` page carries the tag in its path, sets its own `og:url`, and forwards (meta refresh) to the target with `?campaign=…&ref=…`. `site.js` sends nothing from a `/go/` page, so the hop isn't a visit, and counts the next page as a landing with no referrer. The links are `:go/links` in [`data/site.edn`](../data/site.edn) ([`nooks.pages.go`](../src/nooks/pages/go.clj)); add one per channel. The pages are `noindex` and English only.
+
 ## What's sent, and what isn't
 
 Each hit is one request to `https://<code>.goatcounter.com/count`, using the parameters GoatCounter documents as stable ([pixel docs](https://www.goatcounter.com/help/pixel)): `p` (path or event name), `t` (title), `r` (referrer, for page visits only), `q` (campaign keys only, for page visits that carry them), `e` (event flag), `b` (bot flag, for WebDriver browsers) and `rnd` (a cache buster).
