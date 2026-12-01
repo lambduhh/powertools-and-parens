@@ -4,7 +4,7 @@ title: "Decisions"
 description: "What's decided and what's open for Power Tools & Parens, and who decides."
 tags: [nooks-and-parens, decisions]
 created: 2026-11-24
-modified: 2026-11-28
+modified: 2026-11-30
 ai_assisted: "Claude via Claude Desktop (Claude Design); updated by Claude Code"
 session: unrecorded
 tools: unrecorded
@@ -21,6 +21,7 @@ What's decided, what's open, and who decides. Decided items aren't reopened with
 
 | Date | Decision | Notes |
 |---|---|---|
+| 2026-11-30 | **Preview posts stay off the Learn page.** `Preview: true` now means the same everywhere: reachable by its URL, listed nowhere (blog index, tags, feeds, Learn). `bb check` fails if either Learn page lists a preview | Jordan. Before, `post-list` put every post in `blog/posts` on Learn, previews included, which is why #36 moved the sins post to `blog/drafts/`. `blog/drafts/` stays unbuilt, for posts that shouldn't have a URL at all |
 | 2026-11-28 | **Analytics: cookieless counts with GoatCounter**, off until `:analytics/goatcounter` is set. Counts page visits, primary-button clicks (Slack, Discord), the template link, Workbench runs and (once the embed exists) video plays | Jordan. Was an open question (none / Cloudflare Web Analytics). Our own same-origin script, no `count.js`; respects DNT and GPC. See [analytics](analytics.md) |
 | 2026-11-28 | **The Workbench has exercises.** 15, in learning order: Advent of Code idioms (parse, count, grids, sets, building results) with four Brain Teasers where they explain a surprise. Types from Teaching Tech Together ch. 12: predict, fill in the blanks, work backward, fix the bug, change it. Each has a task, a goal checked by value, a hint while it doesn't match, and a why with links once it does | Before, learners never had to edit code. Review: `notes/plans/updates/2026-11-28-teachtogether-review.md` |
 | 2026-11-27 | **Workbench starters are Clojure Brain Teasers.** Eight teasers from the book (Alex Miller and L. Jordan Miller, Pragmatic Bookshelf, 2025) replace the four made-up recipes, verbatim, credited on the page. Picked: puzzles 6, 7, 8, 9, 20, 22, 23, 24, the ones whose answer and reason match in ClojureScript and on the JVM | The book is reviewed, so the examples' answers are. Puzzles about numbers, NaN, identity, type hints, I/O or JVM errors stay out of the Workbench: Scittle answers differently |

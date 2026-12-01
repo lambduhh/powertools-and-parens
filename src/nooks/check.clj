@@ -208,7 +208,9 @@
 
 (defn- check-previews [{:keys [out-dir]}]
   (for [post (preview-posts)
-        listing (concat ["blog/index.html" "blog/archive.html" "blog/atom.xml" "blog/planetclojure.xml"]
+        ;; The Learn pages list posts too (nooks.blog/post-list), in both languages.
+        listing (concat ["blog/index.html" "blog/archive.html" "blog/atom.xml" "blog/planetclojure.xml"
+                         "learn/index.html" "pt-br/learn/index.html"]
                         (map #(str (fs/relativize out-dir %)) (fs/glob (fs/path out-dir "blog" "tags") "*.html")))
         :let [f (fs/path out-dir listing)]
         :when (and (fs/exists? f) (str/includes? (slurp (str f)) post))]

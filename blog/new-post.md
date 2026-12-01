@@ -5,8 +5,8 @@ Preview: true
 
 <!--
   Drafting notes (HTML comments don't show on the page):
-  - Preview: true keeps this post off the blog index, tags and feeds. It's still
-    reachable at its URL. Delete the line to publish; don't write "Preview: false"
+  - Preview: true keeps this post off the blog index, tags, feeds and the Learn
+    page. It's still reachable at its URL. Delete the line to publish; don't write "Preview: false"
     (quickblog treats any value as a preview in the feed).
   - Wrap unwritten sentences in <span class="draft">…</span> or <p class="draft">…</p>.
   - An "end-of-preview" HTML comment marks where the excerpt on the blog index stops.
