@@ -63,7 +63,7 @@
 (deftest survey-banner-and-aoc-link
   (testing "the survey banner shows until the end of Nov 30 anywhere on Earth"
     (let [{:keys [en]} (home-at "2026-11-30T12:00:00Z")]
-      (is (re-find #"<p class=\"notice survey\">The State of Clojure 2026 survey is open until Mon 30 Nov\. <a href=\"https://www.surveymonkey.com/r/clojure2026\">Take the survey</a></p>" en))))
+      (is (re-find #"<p class=\"notice survey\">Please complete the State of Clojure 2026 survey! <a href=\"https://www.surveymonkey.com/r/clojure2026\">Take the survey</a></p>" en))))
   (testing "and is gone from builds after it closes"
     (let [{:keys [en]} (home-at "2026-12-01T12:00:00Z")]
       (is (not (re-find #"surveymonkey|class=\"notice survey\"" en)))))
