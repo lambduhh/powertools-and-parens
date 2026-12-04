@@ -66,13 +66,13 @@ Encounter "is always a meeting between two poles": the conscious person on one s
 
 Sure, a LLM can research color theroy, tell you where to buy the paint and even help you make a canvas but the cost of outsourcing experience is that something else is doing the encountering which robs us of the encounter required for creativity to occur. 
 
-"What Kierkegaard said about love is also true of creativity: every person must start at the beginning" (p. 26). Learning works the same way. Nobody can [deposit](#the-banking-method) an encounter into your account (that's Freire's metaphor; more on it below).
+"What Kierkegaard said about love is also true of creativity: every person must start at the beginning" (p. 26). Learning works the same way. Nobody can [deposit](#the-banking-method) an encounter into your account.
 
 ### Machine Hearts,  Protection vs Extension 
 
 > "the danger always exists that our technology will serve as a buffer between us and nature, a block between us and the deeper dimensions of our own experience. Tools and techniques ought to be an extension of consciousness, but they can just as easily be a protection from consciousness." (p. 70)
 
-May goes on: our technology can make us "uncertain in the impulses of the spirit," as the physicist Heisenberg put it. I had to look that one up. In a [1958 essay](https://www.jstor.org/stable/20026454), Heisenberg retells a story from the *Zhuangzi*, the Chinese classic, that's over two thousand years old. An old gardener waters his plants by hand. A visitor tells him about a machine that would make the job easier. The gardener says he knows all about such machines and is ashamed to use them: whoever works like a machine develops a "machine heart," and whoever has one "becomes uncertain in the impulses of his spirit."
+May goes on: our technology can make us "uncertain in the impulses of the spirit," as the physicist Heisenberg put it ( had to look that up.)  In a [1958 essay](https://www.jstor.org/stable/20026454), Heisenberg retells a story from the *Zhuangzi*, the Chinese classic, that's over two thousand years old. An old gardener waters his plants by hand. A visitor tells him about a machine that would make the job easier. The gardener says he knows all about such machines and is ashamed to use them: whoever works like a machine develops a "machine heart," and whoever has one "becomes uncertain in the impulses of his spirit."
 
 I'm not going full gardener. I love my tools; it's literally in the name of this hub. But May raises the question we should ask about every one of them: is this an *extension* of my consciousness, or a *protection* from it?
 
