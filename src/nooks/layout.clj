@@ -161,6 +161,28 @@
                       [:a {:href signup :data-count "cta-slack-signup"} (:cta/slack-signup site)]])))
        :discord [:a.pill {:href (get-in site [:cta/discord :url]) :data-count "cta-discord"} label]))))
 
+(defn template-generate-url
+  "GitHub's \"Create a new repository\" form with the template already picked.
+  Goes straight to a new repo rather than the template's README: more steps
+  would mean fewer repos made (Jordan, 2026-12-02)."
+  [site]
+  (str (:template/url site) "/generate"))
+
+(defn repo-button
+  "The \"make your own repo from the template\" button: a .ghost, not a .pill,
+  so the page keeps its one primary button. Nothing while the template is
+  private (CLAUDE.md § Gated data). Counted as `template-use`, apart from
+  `template` (a look at the README), since a click here is someone starting a
+  repo (docs/analytics.md)."
+  [ctx]
+  (let [site (get-in ctx [:data :site])]
+    (when (:template/public? site)
+      [:p.repo-cta
+       [:a.ghost {:href (template-generate-url site) :data-count "template-use"}
+        ;; The name comes from :template/url, so the label can't drift from the repo.
+        (i18n/t-html (:lang ctx) :cta/make-repo
+                     [:code (last (str/split (:template/url site) #"/"))])]])))
+
 (defn crumbs [ctx & items]
   [:nav.crumbs {:aria-label (t-str (:lang ctx) :crumbs/label)}
    [:a {:href (route-href ctx :home)} (t (:lang ctx) :crumbs/home)]

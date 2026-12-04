@@ -123,7 +123,9 @@
               [:h1.shopsign (t lang :label/shop-hours)]
               [:p.sign-sub (t lang :label/shop-hours-sub)]
               [:p (t lang :stub/calendar)]
-              (layout/primary-button ctx)]
+              (layout/primary-button ctx)
+              ;; Stands in for the day pages until they're built (docs/plan.md).
+              (layout/repo-button ctx)]
              [:section.panel
               (c/session-list ctx (get-in ctx [:data :days]))
               [:p.small (t lang :session/no-session) " "

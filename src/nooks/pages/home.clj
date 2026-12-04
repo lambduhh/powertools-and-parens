@@ -136,7 +136,8 @@
                  [:span.key {:aria-hidden "true"} (layout/toolbelt-key route)]
                  (t lang (keyword "route" (name route)))
                  [:small desc]]])]
-        (layout/primary-button ctx)]
+        (layout/primary-button ctx)
+        (layout/repo-button ctx)]
 
        [:section.panel {:aria-labelledby "td"}
         [:h2#td (t lang :home/today (i18n/day-label (state/utc-date as-of)))]
