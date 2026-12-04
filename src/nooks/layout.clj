@@ -16,7 +16,6 @@
   {:home      "/"
    :start     "/start/"
    :today     "/today/"
-   :calendar  "/days/"
    :workbench "/workbench/"
    :videos    "/videos/"
    :learn     "/learn/"
@@ -27,7 +26,7 @@
   "Toolbelt slots, in key order, with their icon. Keys start at 0: slot i is
   number key i (Jordan, 2026-11-24). Slot 7 (placeholder) and About are out
   for the alpha."
-  [[:today "sun"] [:calendar "cal"] [:workbench "bench"] [:learn "book"]
+  [[:today "sun"] [:workbench "bench"] [:learn "book"]
    [:videos "film"] [:start "map"]])
 
 (def toolbelt-labels
@@ -110,7 +109,6 @@
    [:symbol {:id "t-circular-saw" :viewBox "0 0 48 48"} [:path {:d (saw-blade 22 29 16 13 18)}] [:path {:d "M5 27a17 17 0 0 1 34 0z"}] [:path {:d "M30 12l7-7h8v7l-9 5z"}] [:circle {:cx "22" :cy "29" :r "3"}]]
    [:symbol {:id "t-tape":viewBox "0 0 48 48"} [:path {:d "M22 8a16 16 0 1 0 16 16V8z"}] [:rect {:x "34" :y "34" :width "12" :height "6"}] [:circle {:cx "22" :cy "24" :r "5"}]]
    [:symbol {:id "t-map" :viewBox "0 0 48 48"} [:path {:d "M4 10l13-5 14 5 13-5v33l-13 5-14-5-13 5z"}] [:path {:d "M17 5v33M31 10v33" :fill "none"}]]
-   [:symbol {:id "t-cal" :viewBox "0 0 48 48"} [:rect {:x "5" :y "9" :width "38" :height "34" :rx "5"}] [:path {:d "M5 19h38M15 4v10M33 4v10" :fill "none"}]]
    [:symbol {:id "t-bench" :viewBox "0 0 48 48"} [:rect {:x "3" :y "14" :width "42" :height "8" :rx "2"}] [:path {:d "M8 22v20h5V22M35 22v20h5V22"}]]
    [:symbol {:id "t-film" :viewBox "0 0 48 48"} [:rect {:x "4" :y "10" :width "40" :height "28" :rx "5"}] [:path {:d "M20 18l10 6-10 6z"}]]
    [:symbol {:id "t-book" :viewBox "0 0 48 48"} [:path {:d "M6 8h15a5 5 0 0 1 5 5v29a4 4 0 0 0-4-4H6zM42 8H31a5 5 0 0 0-5 5v29a4 4 0 0 1 4-4h12z"}]]
@@ -132,11 +130,6 @@
   "The emoji for k as a decorative prefix, or nil."
   [k]
   (when-let [e (tool-emoji k)] (list [:span.emoji {:aria-hidden "true"} e] " ")))
-
-(defn tool-icon
-  "Icon for a day's :day/tool keyword."
-  [tool]
-  (icon (name tool)))
 
 (defn primary-button
   "The page's one primary action. `bb check` fails a page with zero or two.

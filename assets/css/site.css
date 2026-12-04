@@ -93,24 +93,6 @@ p{margin:6px 0;max-width:68ch}
 .clip{background:var(--black);color:#f4f4f4;border-radius:16px;padding:12px 14px;font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
 .clip .p{color:var(--sky)} .clip .s{color:#b6e39a} .clip .c{color:#bdbdb5}
 
-/* Shop list (session schedule) */
-.shopsign{display:inline-block;background:var(--blue);border:3px solid var(--black);border-radius:14px;padding:6px 16px;font:900 22px/1.2 var(--round);box-shadow:0 4px 0 var(--black);margin:0 0 12px}
-.shop{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.shop li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--white);border:2px solid var(--tan);border-radius:16px;padding:8px 12px}
-.shop svg{width:40px;height:40px;fill:var(--sky);stroke:var(--black);stroke-width:1.6}
-.shop .meta{font-size:14px;color:var(--muted)}
-.shop .price{font-weight:900;text-align:right;font-size:14px}
-.sign-sub{margin:-6px 0 12px;font-weight:700;color:var(--muted)}
-/* Unannounced sessions: pixel bars, not blurred text (nooks.pages.common/veil).
-   Decorative; the row's words are in .sr-only. Static, so reduced motion needs nothing. */
-.veil{display:grid;gap:6px}
-.veil .bar{display:block;height:14px;border-radius:2px;
-  background:repeating-linear-gradient(90deg,var(--tan) 0 10px,var(--paper-2) 10px 20px,#d8d8d2 20px 30px,var(--paper) 30px 40px)}
-.veil .bar-title{width:min(60%,220px);height:18px}
-.veil .bar-meta{width:min(90%,420px)}
-.veil-icon{width:40px;height:40px;border-radius:2px;
-  background:conic-gradient(var(--sky) 0 25%,#c7d6f5 0 50%,var(--sky) 0 75%,#e6ecf8 0) 0 0/20px 20px}
-
 /* Status chips: always words */
 .chip{display:inline-block;font:900 12px/1.2 var(--round);padding:4px 10px;border-radius:999px;border:2px solid var(--black);white-space:nowrap}
 .chip.open{background:var(--green)}

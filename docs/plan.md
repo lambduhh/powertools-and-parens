@@ -4,7 +4,7 @@ title: "Build plan"
 description: "Ordered build tasks for Power Tools & Parens, each with an owner and acceptance checks."
 tags: [nooks-and-parens, plan]
 created: 2026-11-24
-modified: 2026-11-27
+modified: 2026-12-04
 ai_assisted: "Claude via Claude Desktop (Claude Design); updated by Claude Code"
 session: unrecorded
 tools: unrecorded
@@ -58,12 +58,12 @@ Port the prototype's CSS into `assets/css/site.css` using the tokens in `docs/de
 
 ### 5. Pages — Claude Code
 Build in this order; each one passes the definition of done in `CLAUDE.md`.
-1. **Landing** `/`: dialog with positioning line, main menu `[0] Today [1] Calendar [2] Workbench [5] Start here` (in toolbelt order; each number is that tool's shortcut key), primary button, Today panel with the REPL-as-data readout, "Shop hours" next three sessions.
-2. **Calendar** `/days/`: "Shop hours" heading, tool wall (12 slots), legend in words, session schedule list.
+1. **Landing** `/`: dialog with positioning line, main menu `[0] Today [1] Workbench [4] Start here` (in toolbelt order; each number is that tool's shortcut key), primary button, Today panel with the REPL-as-data readout.
+2. ~~**Calendar** `/days/`~~: dropped 2026-12-04, along with the session schedule ([decisions](decisions.md#decided)).
 3. **Day pages** `/days/01/` … `/days/12/`: facts note, gate sign, primary button by state, DIY recipes (always visible), then by state: session info (once announced), or replay + community solutions.
 4. **Start here** `/start/`: the onboarding path in § Start here requirements below. Since 2026-11-24 it renders the template's `docs/setup-flowchart.md`; the OS tabs, click-to-load videos and copy buttons are still to come.
 5. **About** `/about/`: who runs it, Jordan's role ("Software Engineer, Clojure Team"; no employer name), credits (quickblog, Scittle, borkdude), "not affiliated" line. Copy is draft.
-6. **Formats** `/formats/`: the quick heuristics for picking a format, then Jordan's session formats guide from `data/formats.edn` (favorites table, the full menu grouped by shape), then this campaign's additions, each with a description and no heading of their own. Pool formats show length, people, what to prepare and an example recording when one exists. Linked from the calendar and the announcement post. The guide copy is Jordan's.
+6. **Formats** `/formats/`: the quick heuristics for picking a format, then Jordan's session formats guide from `data/formats.edn` (favorites table, the full menu grouped by shape), then this campaign's additions, each with a description and no heading of their own. Pool formats show length, people, what to prepare and an example recording when one exists. Linked from the session-formats and play-it-yourself posts. The guide copy is Jordan's.
 7. **Today** `/today/`: redirect page (meta refresh + link) to the current day page as of build time, or to `/` before Dec 1.
 
 ### 6. Blog — Claude Code

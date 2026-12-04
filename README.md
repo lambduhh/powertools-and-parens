@@ -2,7 +2,7 @@
 
 > It's dangerous to go alone! Take this.
 
-The hub for a December 2026 Clojure [Advent of Code](https://adventofcode.com) campaign: the live-session schedule, how to join, session replays, beginner material, an in-browser Workbench, and links to community solutions. It's for people new to Clojure first, then returning Clojurians and people following along.
+The hub for a December 2026 Clojure [Advent of Code](https://adventofcode.com) campaign: how to join, session replays, beginner material, an in-browser Workbench, and links to community solutions. It's for people new to Clojure first, then returning Clojurians and people following along.
 
 **Live site:** <https://lambduhh.github.io/powertools-and-parens/>
 
@@ -20,7 +20,7 @@ bb dev
 
 That builds the site, serves it at <http://localhost:1888/powertools-and-parens/>, and rebuilds and reloads the page when you change anything in `data/`, `src/`, `assets/`, `blog/` or `templates/`.
 
-To see the site as it will look on another date (spoiler gates, "today", the schedule):
+To see the site as it will look on another date (spoiler gates, "today"):
 
 ```sh
 bb dev --as-of 2026-12-07          # a bare date means 12:00 UTC

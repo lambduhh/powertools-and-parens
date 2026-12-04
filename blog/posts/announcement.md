@@ -111,7 +111,7 @@ That analysis is where some of the how-to guides came from. The libraries that k
 
 ## 4. The Plan
 
-<p class="body">December: twelve puzzles, and sessions to work through them together. The calendar is <a href="/powertools-and-parens/days/">here</a>.</p>
+<p class="body">December: twelve puzzles, and sessions to work through them together. The calendar is <a href="/powertools-and-parens/">here</a>.</p>
 
 Sessions run on weekdays from Friday 4 to Tuesday 22 December. What each one looks like is still taking shape (<a href="#ref-formats">[FORMATS]</a>), so details go up on the calendar as they're set.
 

@@ -8,9 +8,6 @@
 ;; %s marks a value filled in at build time (a date, a number). Jordan: to make a
 ;; string final, replace {:draft "…"} with "…".
 {;; Decided labels (CLAUDE.md § Copy). Don't edit.
- ;; "Shop hours" replaced "What're ya REPLin'?" over the schedule (Jordan, 2026-11-27).
- :label/shop-hours      "Shop hours"
- :label/shop-hours-sub  "Session calendar"
  :label/diy-recipes     "DIY recipes"
  :label/workbench       "Workbench"
 
@@ -33,7 +30,6 @@
  :route/home            "Home"
  :route/start           "Start here"
  :route/today           "Today"
- :route/calendar        "Calendar"
  :route/workbench       "Workbench"
  :route/videos          "Videos"
  :route/learn           "Learn"
@@ -59,7 +55,6 @@
  :home/menu-start       "zero to a running REPL"
  :home/menu-today-soon  "from %s"
  :home/menu-today-day   "Day %s"
- :home/menu-calendar    "session calendar"
  :home/menu-workbench   "try Clojure, no install"
  :home/today            "Today · %s"
  :home/today-soon       "Puzzles start %s at 00:00 EST. First session: %s."
@@ -67,19 +62,11 @@
  :home/today-session    "Session %s is today."
  :home/today-archive    "All %s days are out."
  :home/readout-label    "Today as data"
- :home/sessions-done    "All %s sessions are done."
- :home/see-all          "See all %s days"
 
- ;; Sessions (shop list)
+ ;; A session's title. No page lists sessions since Shop hours went (Jordan,
+ ;; 2026-12-04); nooks.check/check-unannounced still uses it to keep an
+ ;; unannounced session's title off every page.
  :session/title         "Session %s · %s"
- :session/covers        "Covers Day %s"
- :session/where         "Clojure Camp Discord"
- :session/time-tba      "[time TBA]"
- :session/guest-tba     "To be announced"
- ;; Screen-reader line for a session that isn't :announced? yet (the row shows pixel bars).
- :session/veiled        "Session %s: details to be announced"
- :session/replay-ready  "Replay ready"
- :session/no-session    "No session Fri 11 Dec."
 
  ;; Status chips: always words (docs/design-system.md § Components)
  :chip/open             "Solutions open"
@@ -113,7 +100,6 @@
  :formats/col-good-for   "Good for"
  :formats/extras-heading "This December's additions"
  :formats/adapted-from   "Adapted from"
- :calendar/formats-link  "About the session formats"
  :formats/length         "Length"
  :formats/people         "People"
  :formats/prepare        "What to prepare"
@@ -121,8 +107,7 @@
 
  ;; Stub pages (MVP). Each is a placeholder until its phase.
  :stub/today-link       "Go to today"
- :stub/calendar         "Sessions run on weekdays in December. Details go up as each one is set."
- :stub/videos          "Some sessions get a recording. When they do, it shows up here."
+ :stub/videos          "Some sessions get a recording or blog article. When they do, it shows up here."
  :stub/not-found        "Nothing hangs on this hook."
  :formats/session       "Session %s"
 

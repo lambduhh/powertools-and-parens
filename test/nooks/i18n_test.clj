@@ -16,7 +16,6 @@
 
 (deftest decided-labels-are-exact
   (let [en (:en strings)]
-    (is (= "Shop hours" (:label/shop-hours en)))
     (is (= "DIY recipes" (:label/diy-recipes en)))
     (is (= "Workbench" (:label/workbench en)))))
 

@@ -267,14 +267,14 @@
     (println "Toolbelt shortcut keys (0-based):")
     (goto! s url)
     (js s "(() => { const c = document.getElementById('wb-code'); c.focus();
-             c.dispatchEvent(new KeyboardEvent('keydown', {key: '3', bubbles: true})); })()")
+             c.dispatchEvent(new KeyboardEvent('keydown', {key: '2', bubbles: true})); })()")
     (Thread/sleep 300)
     (check "a number typed in the code box doesn't switch tools"
            (str/ends-with? (js s "location.pathname") "/workbench/"))
-    (js s "document.body.dispatchEvent(new KeyboardEvent('keydown', {key: '3', bubbles: true}))")
+    (js s "document.body.dispatchEvent(new KeyboardEvent('keydown', {key: '2', bubbles: true}))")
     (wait-for #(and (str/ends-with? (js s "location.pathname") "/learn/")
-                    (= "complete" (js s "document.readyState"))) "key 3 → Learn")
-    (check "key 3 opens Learn" true)
+                    (= "complete" (js s "document.readyState"))) "key 2 → Learn")
+    (check "key 2 opens Learn" true)
     ;; /today/ redirects at once (to the day's page, or home before 1 Dec),
     ;; so check slot 0's link, then that key 0 follows it.
     (check "slot 0 is Today"

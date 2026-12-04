@@ -73,7 +73,6 @@
   (let [t (at "2026-12-23")]
     (is (s/archive? t days))
     (is (= 12 (:day/n (s/today-day t days))))
-    (is (empty? (s/next-sessions t days 3)))
     (is (not (s/archive? (at "2026-12-22") days)) "the last session day isn't archive yet")))
 
 (deftest mid-january
@@ -81,8 +80,3 @@
     (is (s/archive? t days))
     (is (every? #(= :open (s/status t %)) days))
     (is (= (vec (range 1 13)) (s/open-days t days)))))
-
-(deftest next-sessions
-  (is (= [1 2 3] (map :day/n (s/next-sessions (at "2026-11-30") days 3))))
-  (is (= [2 3 4] (map :day/n (s/next-sessions (at "2026-12-07") days 3))) "today's session is included")
-  (is (= [12] (map :day/n (s/next-sessions (at "2026-12-22") days 3)))))

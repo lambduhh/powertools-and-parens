@@ -253,4 +253,4 @@ It's also me trying to live into my values, as Brené Brown would say: not just 
 
 Freire wrote that education "must become" in order "to be" (p. 84). Seven years later, May wrote that "courage is necessary to make being and becoming possible" (p. 13). I like that as a goal for a community, too. We don't have to be finished. We just have to keep figuring it out together, and keep our brains in shape while we do.
 
-If you want to practice with us, the Advent of Code sessions this December <a href="/powertools-and-parens/days/">rotate through formats</a>. Reach out on Clojurian slack and come think with us! ^~^
+If you want to practice with us, the Advent of Code sessions this December <a href="/powertools-and-parens/formats/">rotate through formats</a>. Reach out on Clojurian slack and come think with us! ^~^

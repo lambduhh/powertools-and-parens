@@ -74,4 +74,4 @@ Not sure? The guide's quick test: is the value in *seeing* or *doing*? Seeing po
 
 ## Try one this December
 
-The Advent of Code sessions this December rotate through formats from the guide. The <a href="/powertools-and-parens/days/">calendar</a> says which format each session uses, once that session has been announced. Come to one, then borrow the format for your own team or meetup.
+The Advent of Code sessions this December rotate through formats from the guide. The <a href="/powertools-and-parens/formats/">calendar</a> says which format each session uses, once that session has been announced. Come to one, then borrow the format for your own team or meetup.

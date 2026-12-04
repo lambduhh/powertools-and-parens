@@ -1,6 +1,6 @@
 (ns nooks.pages.home
   "Landing page /: dialog, main menu, primary button, Today panel with the
-  REPL-as-data readout, and the next three sessions."
+  REPL-as-data readout."
   (:require [nooks.i18n :as i18n :refer [t t-str]]
             [nooks.layout :as layout]
             [nooks.pages.common :as c]
@@ -22,7 +22,7 @@
       :else
       {:day     (:day/n d)
        ;; Only the session's number: its format and day stay private until it's
-       ;; :announced? (see nooks.pages.common/session-list).
+       ;; :announced? (see nooks.check/check-unannounced).
        :session (when live (get-in live [:day/session :n]))
        :open    (state/open-days as-of days)})))
 
@@ -96,8 +96,7 @@
 (defn page [ctx]
   (let [{:keys [lang as-of]} ctx
         {:keys [site days]} (:data ctx)
-        today (state/today-day as-of days)
-        upcoming (state/next-sessions as-of days 3)]
+        today (state/today-day as-of days)]
     {:route :home
      ;; "Home · Power Tools & Parens" says nothing in a search result or a
      ;; link preview; :share/home-title does. The nav label stays "Home".
@@ -129,7 +128,6 @@
                                                 (t lang :home/menu-today-day (i18n/pad2 (:day/n today)))
                                                 (t lang :home/menu-today-soon
                                                    (i18n/day-label (state/utc-date (:day/unlock (first days))))))]
-                                      [:calendar (t lang :home/menu-calendar)]
                                       [:workbench (t lang :home/menu-workbench)]
                                       [:start (t lang :home/menu-start)]])]
            [:li [:a {:href (layout/route-href ctx route)}
@@ -144,12 +142,4 @@
         ;; Only while the event runs: after it, "All 12 days are out." says it.
         (when (and today (not (state/archive? as-of days)))
           (list (puzzle-card ctx today) (battery lang as-of days)))
-        (c/readout (t-str lang :home/readout-label) "(today)" (today-value as-of days))]]
-
-      [:section.panel {:aria-labelledby "sched"}
-       [:h2#sched.shopsign (t lang :label/shop-hours)]
-       [:p.sign-sub (t lang :label/shop-hours-sub)]
-       (if (seq upcoming)
-         (c/session-list ctx upcoming)
-         [:p (t lang :home/sessions-done (count days))])
-       [:p [:a {:href (layout/route-href ctx :calendar)} (t lang :home/see-all (count days))]]])}))
+        (c/readout (t-str lang :home/readout-label) "(today)" (today-value as-of days))]])}))
