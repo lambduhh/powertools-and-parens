@@ -4,7 +4,7 @@ title: Analytics
 description: What Power Tools & Parens counts with GoatCounter, what it never sends, and how to turn it on.
 tags: [nooks-and-parens, analytics, privacy]
 created: 2026-11-28
-modified: 2026-12-01
+modified: 2026-12-04
 source: https://www.goatcounter.com/help/pixel
 ai_assisted: Claude Opus 5.5 via Claude Code
 session: 18c54804
@@ -27,6 +27,7 @@ review_note: "Jordan chose GoatCounter and the four counted interactions, 2026-1
 | Primary button: Slack | `cta-slack` (event) | `data-count` on the button from [`layout/primary-button`](../src/nooks/layout.clj). Covers "Join #adventofcode" and "Discuss Day NN" |
 | Primary button: Discord | `cta-discord` (event) | Same, for "Join session N on Discord" |
 | Template repo link | `template` (event) | `data-count` on every link to the template repo's front page: the landing intro ([`home.clj`](../src/nooks/pages/home.clj)), "Get the template" and every Markdown link in the guides ([`template.clj`](../src/nooks/template.clj)), the announcement post. `bb check` fails one without it (`check-template-counted`) |
+| New repo from the template | `template-use` (event) | `data-count` on the "Create clojure-template-aoc" button ([`layout/repo-button`](../src/nooks/layout.clj)), a link to GitHub's new-repository form with the template picked. Counted apart from `template`: a repo started, not a README read (Jordan, 2026-12-02). Shown only while the template is public. `bb check` fails a `/generate` link without it |
 | Landing | `land:<path>` (event), e.g. `land:/powertools-and-parens/` | `site.js`, when a visit didn't come from another page of this site (a reload doesn't count). It says which page people **enter** on; the page visit counts every view |
 | Outbound link | `out:<host><path><query>` (event), e.g. `out:adventofcode.com/2026` | `site.js`, for any off-site link without a `data-count`. No per-link markup |
 | Workbench run | `workbench-run` (event) | `window.npCount` in [`workbench.js`](../assets/js/workbench.js), once per run that has code in it |

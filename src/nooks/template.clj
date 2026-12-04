@@ -318,7 +318,8 @@
                         [:article.panel.doc
                          [:div.prose hiccup]
                          (source-line ctx (github-url site sha dir path) path sha)
-                         (layout/primary-button ctx)])}))})
+                         (layout/primary-button ctx)
+                         (when (= route :start) (layout/repo-button ctx))])}))})
         howto-page
         (fn [{:keys [path name ns doc source title]}]
           {:path (str "/learn/howto/" name "/") :route :learn :kind :how-to :title title
@@ -395,7 +396,8 @@
                 [:h1 (layout/emoji :learn) (t lang :route/learn)]
                 [:p (t lang :learn/intro)]
                 [:p [:a {:href (:template/url site) :data-count "template"} (t lang :learn/get-template)]]
-                (layout/primary-button ctx)]
+                (layout/primary-button ctx)
+                (layout/repo-button ctx)]
                ;; Diátaxis compass as two columns: study (tutorials over
                ;; explanation) and work (how-to over reference), practical on
                ;; top. Each column stacks on its own, so a short tile keeps
