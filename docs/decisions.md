@@ -4,7 +4,7 @@ title: "Decisions"
 description: "What's decided and what's open for Power Tools & Parens, and who decides."
 tags: [nooks-and-parens, decisions]
 created: 2026-11-24
-modified: 2026-11-30
+modified: 2026-12-04
 ai_assisted: "Claude via Claude Desktop (Claude Design); updated by Claude Code"
 session: unrecorded
 tools: unrecorded
@@ -21,6 +21,7 @@ What's decided, what's open, and who decides. Decided items aren't reopened with
 
 | Date | Decision | Notes |
 |---|---|---|
+| 2026-12-04 | **No session schedule; the Calendar page is gone.** The "Shop hours" panel leaves the landing page and `/days/` is no longer built, so the toolbelt has 5 slots: 0 Today, 1 Workbench, 2 Learn, 3 Videos, 4 First time? The landing menu follows the same keys. `/today/` points at the landing page. "Shop hours" is no longer a decided label | Jordan: the list wasn't adding anything, and a schedule is a promise Jordan can't be sure to keep. Supersedes the 2026-11-27 "Shop hours" row and the 2026-11-24 toolbelt-order row. The landing Today panel's session lines and `/formats/` stay. Day pages at `/days/NN/` are still planned |
 | 2026-11-30 | **Formats page: heuristics first; no managers note.** The quick heuristics open `/formats/`, with an intro. The three additions (How NOT to solve it, Side by side, Solving with Datomic) get descriptions and lose their "This December's additions" heading. The managers note and its sources are removed | Jordan, proofreading the page. Supersedes the 2026-11-24 "Formats reference also serves managers" row |
 | 2026-11-30 | **Preview posts stay off the Learn page.** `Preview: true` now means the same everywhere: reachable by its URL, listed nowhere (blog index, tags, feeds, Learn). `bb check` fails if either Learn page lists a preview | Jordan. Before, `post-list` put every post in `blog/posts` on Learn, previews included, which is why #36 moved the sins post to `blog/drafts/`. `blog/drafts/` stays unbuilt, for posts that shouldn't have a URL at all |
 | 2026-11-28 | **Analytics: cookieless counts with GoatCounter**, off until `:analytics/goatcounter` is set. Counts page visits, primary-button clicks (Slack, Discord), the template link, Workbench runs and (once the embed exists) video plays | Jordan. Was an open question (none / Cloudflare Web Analytics). Our own same-origin script, no `count.js`; respects DNT and GPC. See [analytics](analytics.md) |
@@ -28,7 +29,7 @@ What's decided, what's open, and who decides. Decided items aren't reopened with
 | 2026-11-27 | **Workbench starters are Clojure Brain Teasers.** Eight teasers from the book (Alex Miller and L. Jordan Miller, Pragmatic Bookshelf, 2025) replace the four made-up recipes, verbatim, credited on the page. Picked: puzzles 6, 7, 8, 9, 20, 22, 23, 24, the ones whose answer and reason match in ClojureScript and on the JVM | The book is reviewed, so the examples' answers are. Puzzles about numbers, NaN, identity, type hints, I/O or JVM errors stay out of the Workbench: Scittle answers differently |
 | 2026-11-27 | **Spoiler gate: unlock + 3 days** (was 4). Every session now falls on or after its puzzle's gate; Session 1 (Fri 4 Dec, Day 1) had fallen a day early. A test fails any session dated before its gate | Supersedes the 2026-11-24 four-day row. Meets the 2026-11-06 rule of at least 3 days |
 | 2026-11-27 | **Launch: draft markers removed.** Every remaining `{:draft …}` string accepted as final; the Formats page leaves out empty fields instead of showing "To be written" | New copy Jordan hasn't written still uses `{:draft …}` |
-| 2026-11-27 | **"Shop hours" heads the session schedule,** with "Session calendar" under it. Replaces "What're ya REPLin'?", which didn't say what the list was | A hardware-store riff that still reads as a schedule |
+| 2026-11-27 | **"Shop hours" heads the session schedule,** with "Session calendar" under it. Replaces "What're ya REPLin'?", which didn't say what the list was | A hardware-store riff that still reads as a schedule. Superseded 2026-12-04: no schedule |
 | 2026-11-27 | **Session details stay hidden until announced.** A session's format, day covered, time and guests render only when `:announced? true` in `data/days.edn`; until then the row is decorative pixel bars, a screen-reader line, and the date. `bb check` fails a page that shows an unannounced session's title | Sessions' contents aren't settled. Mirrors guests' `:confirmed?` |
 | 2026-11-27 | **Fewer promises about content.** No "live" wording; no "one thread per puzzle"; recordings are posted after some sessions, not every one; no promise of per-day solution content | Supersedes the 2026-11-24 videos row's "most days also get a piece of content" |
 | 2026-11-24 | **Session videos are hosted on ClojureTV** and embedded on each day's page (click to load, `youtube-nocookie.com`) | Jordan, in the announcement brief. Most days also get a piece of content about the solution |
@@ -50,7 +51,7 @@ What's decided, what's open, and who decides. Decided items aren't reopened with
 | 2026-11-24 | **Path follows the repo name: `/powertools-and-parens/`.** The repo was renamed `lambduhh/powertools-and-parens` (no hyphen in "powertools"), and `:site/base-path` follows it | Supersedes the path in the previous row. A GitHub Pages project site is served at `/<repo-name>/`, so a mismatch would break every link. The site name stays "Power Tools & Parens" |
 | 2026-11-24 | **Tagline decoration:** 📝🧚 after "Take this." | Decorative and `aria-hidden`; the tagline's words are unchanged. Jordan's call on the game-reference rule: an emoji is neither game art nor a character name |
 | 2026-11-24 | **Deploy waits for `PUBLISH`.** The deploy job runs only when the repo variable `PUBLISH` is `true` | While the repo is private pending the security review (the "Repo is private again" row), pushes and the daily build still test and build without trying to deploy. Options for publishing: `docs/hosting.md` § Status |
-| 2026-11-24 | **Toolbelt order and keys:** 0 Today, 1 Calendar, 2 Workbench, 3 Learn, 4 Videos, 5 First time? Number keys 0–5 match. The landing main menu follows the same order, numbered by the same keys | "First time?" is the toolbelt label only; the page, its breadcrumb, the menu row and links still say "Start here" |
+| 2026-11-24 | **Toolbelt order and keys:** 0 Today, 1 Calendar, 2 Workbench, 3 Learn, 4 Videos, 5 First time? Number keys 0–5 match. The landing main menu follows the same order, numbered by the same keys | "First time?" is the toolbelt label only; the page, its breadcrumb, the menu row and links still say "Start here". Superseded 2026-12-04: Calendar removed, keys 0–4 |
 | 2026-11-24 | **Workbench button labels:** "Craft it: run code", "Clear code", "Stop running code"; starter recipes as "Load: <title>" under "Load a starter recipe (replaces your code)" | Jordan chose these to say what each button does; "Craft it" stays as the label's lead |
 | 2026-11-24 | **Workbench runs on Scittle.** No squint, not even a credited link | The Workbench is the hub's zero-install path. It's a scratchpad, not a solving environment: no input fetching, no saved sessions (keeps within the 2026-11-06 "no browser solver" decision) |
 | 2026-11-24 | **Formats reference also serves managers**: a guide to leading technical conversations that keep humans in the loop | Shapes the `/formats/` copy and structure |
@@ -75,6 +76,6 @@ What's decided, what's open, and who decides. Decided items aren't reopened with
 | Which power-tool allusions to add | Backlog in `docs/design-system.md` | Jordan with Claude Code | P2 |
 | pt-BR for `/blog/` | A "Tradução em breve" notice at `/pt-br/blog/` (what the MVP builds) / translate posts / leave the blog English-only with no pt-BR page | Jordan | Before pt-BR pages go live |
 | Who reviews pt-BR | Candidate in Jordan's notes | Jordan | Before pt-BR pages go live |
-| pt-BR renderings of the tagline, "Shop hours" and "DIY recipes" | | The pt-BR reviewer | Before pt-BR pages go live |
+| pt-BR renderings of the tagline and "DIY recipes" | | The pt-BR reviewer | Before pt-BR pages go live |
 | A setup clinic in the Clojure Camp Discord before 1 Dec | | Jordan | Mon 30 Nov |
 | A custom domain later | | Jordan | After December |

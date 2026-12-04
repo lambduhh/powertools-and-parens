@@ -109,13 +109,5 @@
 (defn session-today [as-of days]
   (first (filter #(= :today (session-state as-of %)) days)))
 
-(defn next-sessions
-  "Sessions from today (UTC) on, in date order, at most n."
-  [as-of days n]
-  (->> days
-       (remove #(= :done (session-state as-of %)))
-       (sort-by #(utc-date (get-in % [:day/session :date])))
-       (take n)))
-
 (defn open-days [as-of days]
   (->> days (filter #(open? as-of %)) (map :day/n) sort vec))

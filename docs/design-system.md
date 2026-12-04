@@ -4,7 +4,7 @@ title: "Design system"
 description: "Colour tokens, type, components and the power-tool backlog for Power Tools & Parens, from the approved v4 prototype."
 tags: [nooks-and-parens, design]
 created: 2026-11-24
-modified: 2026-11-28
+modified: 2026-12-04
 ai_assisted: "Claude via Claude Desktop (Claude Design)"
 session: unrecorded
 tools: unrecorded
@@ -75,17 +75,15 @@ Avoid colour pairings that read as a real tool brand: no yellow-and-black, no re
 |---|---|---|
 | **Sign header** | Every page | Hanging wooden sign: name + tagline. Links home. Language switch beneath |
 | **Dialog box** | Landing | Cream bubble, blue name tab ("Power Tools & Parens"), positioning line first, a ▼ hint |
-| **Main menu** | Landing | Numbered rows `[0] Today [1] Calendar [2] Workbench [5] Start here` with short descriptions; each number is that tool's toolbelt key |
+| **Main menu** | Landing | Numbered rows `[0] Today [1] Workbench [4] Start here` with short descriptions; each number is that tool's toolbelt key |
 | **Primary button** | One per page | Green pill, black text and outline |
 | **Chip** | Status | Always words: "Solutions open", "Solutions locked", "Not out yet", "Today". Distinct borders (solid, plain, dashed) as well as colour |
 | **Data readout** | Landing, Workbench | Black panel showing a REPL result as Clojure data |
-| **Shop sign + shop list** | "Shop hours" | Blue sign heading with "Session calendar" under it; rows with a tool icon, session, covers-day link, and a right-hand "price": date, "Today" or "Replay ready". A session that isn't `:announced?` shows pixel bars instead of its icon and details (screen readers hear "Session NN: details to be announced") |
-| **Tool wall** | Calendar | Pegboard in a wooden frame; 12 slots. Not out = dashed outline; locked = blue tool; open = green tool; today = ring. Words in every slot |
 | **Pinned note** | Day page | White note with a pin: unlock time, puzzle link, session, guest, gate date |
 | **Gate sign** | Day page | Hanging wooden sign: "Closed" + the date in words; "Open" in paper when solutions are out |
 | **Recipe card** | DIY recipes | Blue "DIY recipe" header, title, ingredients (functions), footer links: the how-to, and "Try it at the Workbench" |
 | **Workbench** | `/workbench/` | Wood top bar with evaluator status; code textarea; "Craft it: run code", "Clear code" and (while running) "Stop running code" buttons; result slot with a kind label; "Load: <title>" starter recipe buttons |
-| **Toolbelt** | Every page, fixed bottom | 6 slots with key numbers 0–5: Today, Calendar, Workbench, Learn, Videos, First time? (the Start here page); current page highlighted; shortcut on/off switch |
+| **Toolbelt** | Every page, fixed bottom | 5 slots with key numbers 0–4: Today, Workbench, Learn, Videos, First time? (the Start here page); current page highlighted; shortcut on/off switch |
 
 ## Motion
 
@@ -104,7 +102,7 @@ Jordan wants a few more allusions to power tools. Each keeps the meaning in word
 | Idea | Where | What it shows |
 |---|---|---|
 | **Lockout tag** for the spoiler gate | Day page | A tag on a padlock hasp: "DO NOT OPERATE · Solutions locked until Thu 10 Dec, 05:00 UTC". Could replace the hanging "Closed" sign |
-| **Tape-measure timeline** | Landing, calendar | December as a tape measure with ticks 1–12 and a marker at today; text label "Day 7 of 12" |
+| **Tape-measure timeline** | Landing | December as a tape measure with ticks 1–12 and a marker at today; text label "Day 7 of 12" |
 | **Battery meter** (built 2026-11-28) | Landing Today panel | "7 of 12 puzzles out" as cordless-tool battery bars, with the number in text |
 | **Hang tags** | Status chips | Chips shaped like hardware-store price tags with a hole |
 | **Power LED** | Workbench | A small green LED plus "Evaluator ready" / "Offline preview" text |

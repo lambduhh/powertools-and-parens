@@ -4,7 +4,7 @@ title: "Hosting"
 description: "Where Power Tools & Parens is hosted (a GitHub Pages project site) and how it deploys."
 tags: [nooks-and-parens, hosting]
 created: 2026-11-24
-modified: 2026-11-24
+modified: 2026-12-04
 ai_assisted: "Claude via Claude Desktop (Claude Design); updated by Claude Code for the GitHub Pages decision"
 session: unrecorded
 tools: unrecorded
@@ -63,7 +63,7 @@ Pages source is **GitHub Actions** (set in the repo's Pages settings).
 Notes:
 - Actions are pinned by commit SHA, with the release tag in a comment. babashka is pinned to a version.
 - Scheduled runs use the default branch and can start late when GitHub is busy. Gates may open a little late, never early, because state is computed at build time from the real clock.
-- `public/404.html` is in the site style, with links to Home and the calendar. GitHub Pages serves it for any missing path under the project.
+- `public/404.html` is in the site style, with a link to Home. GitHub Pages serves it for any missing path under the project.
 
 ## Security
 

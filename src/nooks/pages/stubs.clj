@@ -5,8 +5,7 @@
             [nooks.layout :as layout]
             [nooks.pages.common :as c]
             [nooks.pages.home :as home]
-            [nooks.pages.workbench :as workbench]
-            [nooks.state :as state]))
+            [nooks.pages.workbench :as workbench]))
 
 (defn videos [ctx]    (c/stub-page ctx :videos :stub/videos))
 
@@ -111,33 +110,12 @@
                       (when text [:p text])
                       (pool-facts lang f)])]])))
 
-(defn calendar
-  "Stub until the tool wall lands: the shop-hours sign and the full schedule."
-  [ctx]
-  (let [lang (:lang ctx)]
-    {:route :calendar
-     :title (t-str lang :route/calendar)
-     :main  (list
-             (layout/crumbs ctx (t lang :route/calendar))
-             [:section.panel
-              [:h1.shopsign (t lang :label/shop-hours)]
-              [:p.sign-sub (t lang :label/shop-hours-sub)]
-              [:p (t lang :stub/calendar)]
-              (layout/primary-button ctx)
-              ;; Stands in for the day pages until they're built (docs/plan.md).
-              (layout/repo-button ctx)]
-             [:section.panel
-              (c/session-list ctx (get-in ctx [:data :days]))
-              [:p.small (t lang :session/no-session) " "
-               [:a {:href (layout/route-href ctx :formats)} (t lang :calendar/formats-link)]]])}))
-
 (defn today-target
-  "Where /today/ points as of build time. Day pages aren't built yet (next
-  PR), so in December this is the calendar; before 1 Dec, the home page."
+  "Where /today/ points. Day pages aren't built yet, so this is the home page,
+  whose Today panel has the day's puzzle and recipes. It pointed at the
+  calendar in December until the calendar was dropped (Jordan, 2026-12-04)."
   [ctx]
-  (if (state/today-day (:as-of ctx) (get-in ctx [:data :days]))
-    (layout/route-href ctx :calendar)
-    (layout/route-href ctx :home)))
+  (layout/route-href ctx :home))
 
 (defn today [ctx]
   (let [lang (:lang ctx)
@@ -159,8 +137,7 @@
      :main  [:section.panel
              [:h1 (layout/emoji :not-found) (t lang :route/not-found)]
              [:p (t lang :stub/not-found)]
-             [:p [:a {:href (layout/route-href ctx :home)} (t lang :route/home)] " · "
-              [:a {:href (layout/route-href ctx :calendar)} (t lang :route/calendar)]]
+             [:p [:a {:href (layout/route-href ctx :home)} (t lang :route/home)]]
              (layout/primary-button ctx)]}))
 
 (def pages
@@ -168,7 +145,6 @@
   template repo; see nooks.build/all-pages."
   {:home      home/page
    :today     today
-   :calendar  calendar
    :workbench workbench/page
    :videos    videos
    :formats   formats})
