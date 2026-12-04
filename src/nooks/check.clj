@@ -137,14 +137,21 @@
   site.js would otherwise count it as out:github.com/…, and the `template`
   event, the hub's activation signal, would undercount. Until 2026-12-01 only
   the Learn page's link was counted (docs/analytics.md). Links into the repo
-  (a file, a blob at a SHA) are fine as out: events."
+  (a file, a blob at a SHA) are fine as out: events.
+
+  Links to its /generate form (layout/repo-button) carry
+  data-count=\"template-use\" instead: someone starting a repo, counted apart
+  from someone reading the README (Jordan, 2026-12-02)."
   [{:keys [site]} html]
   (when-let [url (:template/url site)]
-    (let [root (re-pattern (str "\\shref=\"" (java.util.regex.Pattern/quote url) "/?\""))]
+    (let [q     (java.util.regex.Pattern/quote url)
+          kinds [[(re-pattern (str "\\shref=\"" q "/?\""))          "template"]
+                 [(re-pattern (str "\\shref=\"" q "/generate/?\"")) "template-use"]]]
       (for [tag (re-seq #"<a\b[^>]*>" (strip-comments html))
-            :when (re-find root tag)
-            :when (not (re-find #"\sdata-count=\"template\"" tag))]
-        (str "template link without data-count=\"template\": " tag)))))
+            [href-re event] kinds
+            :when (re-find href-re tag)
+            :when (not (re-find (re-pattern (str "\\sdata-count=\"" event "\"")) tag))]
+        (str "template link without data-count=\"" event "\": " tag)))))
 
 (defn- check-guests [{:keys [unconfirmed]} html]
   (for [g unconfirmed :when (str/includes? (strip-tags html) g)]

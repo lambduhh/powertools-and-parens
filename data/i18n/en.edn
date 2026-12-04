@@ -52,6 +52,10 @@
  :label/new-tab         "(opens in a new tab)"
  :home/intro-template   "Want your own setup? Grab the template."
  :home/intro-blog       "Why I built this"
+ ;; The secondary button to GitHub's "Create a new repository" form for the
+ ;; template (layout/repo-button): landing, Start, Learn, calendar. %s is the
+ ;; repo's name, as code (Jordan, 2026-12-02).
+ :cta/make-repo         "Create %s"
  ;; Today panel in December: puzzle link card and battery meter (Jordan's QA, 2026-11-28).
  :home/puzzle-link      "Read Day %s on adventofcode.com"
  :home/battery          "%s of %s puzzles out"
