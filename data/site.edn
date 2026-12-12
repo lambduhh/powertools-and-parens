@@ -24,6 +24,25 @@
  :share/home-title   "Advent of Code in Clojure"
  :share/description  "A home base for Advent of Code in Clojure: a starter template, beginner how-tos, a no-install Workbench, and live sessions on weekdays, Dec 4–22."
  :share/image-alt    "Power Tools & Parens. It's dangerous to go alone! Take this. Clojure. A power tool for evolving systems."
+ ;; Campaign short links (nooks.pages.go; Jordan, 2026-12-01): post
+ ;; /powertools-and-parens/go/<slug>/ instead of a ?ref= URL, because
+ ;; LinkedIn's link card dropped the query. A value is a site path (ref = the
+ ;; slug) or {:to path :ref … :title …}; :title is the link card's title.
+ :go/campaign        "aoc26"
+ :go/links           {"li"         "/"
+                      "li-blog"    {:to "/blog/announcement.html" :ref "li"
+                                    :title "Clojure Template and Tooling Helpers for Advent of Code 2026"}
+                      "bsky"       "/"
+                      "bsky-blog"  {:to "/blog/announcement.html" :ref "bsky"
+                                    :title "Clojure Template and Tooling Helpers for Advent of Code 2026"}
+                      "x"          "/"
+                      "slack-aoc"  "/"
+                      "slack-news" "/"
+                      "discord-cc" "/"
+                      "reddit"     "/"
+                      "cverse"     "/"
+                      "deref"      "/"
+                      "email"      "/"}
  :analytics/goatcounter "powertools-and-parens"  ; GoatCounter site code (powertools-and-parens.goatcounter.com); nil = no analytics (docs/analytics.md)
  ;; Landing-page banner for the State of Clojure survey (Jordan, 2026-11-30).
  ;; Up all week, down on Dec 9 (Jordan, 2026-12-01). It closes at 05:00 UTC

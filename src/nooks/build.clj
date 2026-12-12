@@ -9,6 +9,7 @@
             [nooks.data :as data]
             [nooks.i18n :as i18n :refer [t t-str]]
             [nooks.layout :as layout]
+            [nooks.pages.go :as go]
             [nooks.pages.stubs :as stubs]
             [nooks.state :as state]
             [nooks.template :as template]
@@ -79,6 +80,11 @@ setInterval(function(){fetch(u,{cache:'no-store'}).then(function(r){return r.tex
       (write! (fs/path out-dir "404.html")
               (layout/page (assoc base :lang :en :route nil) (stubs/not-found (assoc base :lang :en))))
       (blog-pt-notice! out-dir base)
+      ;; Campaign short links (nooks.pages.go): English only, no twin.
+      (doseq [e (go/entries (:site d))
+              :let [ctx (assoc base :lang :en :content-lang :en :route :go :path (go/path (:slug e)))]]
+        (write! (fs/path out-dir "go" (:slug e) "index.html")
+                (layout/page ctx (go/page ctx e))))
       (let [render #(blog/render! (assoc base :lang :en :content-lang :en) out-dir work-dir)]
         (if quiet?
           (binding [*out* (java.io.StringWriter.)] (render))
