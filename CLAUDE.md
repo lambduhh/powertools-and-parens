@@ -102,7 +102,6 @@ notes/       private (git-ignored)
 - Respect `prefers-reduced-motion`.
 - Number-key shortcuts: never fire in inputs or with modifier keys, and have an on/off switch.
 - Workbench results and errors are announced through `aria-live`.
-- Every video has captions.
 
 ### Privacy
 - No cookies, no trackers, nothing loaded from a third party. Fonts and Scittle are self-hosted.
